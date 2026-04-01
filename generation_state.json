@@ -1,0 +1,161 @@
+{
+  "articles": {
+    "154000130201": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Cálculo de Revisiones Preventivas.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2025-08-19T08:03:25Z",
+      "title": "Cálculo de Revisiones Preventivas."
+    },
+    "154000130210": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570457",
+      "folder_name": "Integración con AHORA ERP",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Integración con AHORA ERP/Configuración de la Integración con AHORA ERP.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-11-18T14:40:43Z",
+      "title": "Configuración de la Integración con AHORA ERP"
+    },
+    "154000130211": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Intervenciones y Tareas.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-12-16T18:52:03Z",
+      "title": "Intervenciones y Tareas"
+    },
+    "154000130232": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Planes de mantenimiento.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-10-11T06:35:18Z",
+      "title": "Planes de mantenimiento"
+    },
+    "154000151255": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570457",
+      "folder_name": "Integración con AHORA ERP",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Integración con AHORA ERP/Funcionamiento Integración con AHORA ERP.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2026-02-18T15:22:17Z",
+      "title": "Funcionamiento Integración con AHORA ERP"
+    },
+    "154000160407": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570458",
+      "folder_name": "Versiones",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Versiones/Notas de la versión 1.9.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-06-26T09:43:16Z",
+      "title": "Notas de la versión 1.9"
+    },
+    "154000198287": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000743923",
+      "folder_name": "Módulo PRL (documentación de prevención riesgos laborales)",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Módulo PRL (documentación de prevención riesgos laborales)/Configuración Inicial funcionalidad PRL.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-09-16T13:43:32Z",
+      "title": "Configuración Inicial funcionalidad PRL"
+    },
+    "154000198342": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000743923",
+      "folder_name": "Módulo PRL (documentación de prevención riesgos laborales)",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Módulo PRL (documentación de prevención riesgos laborales)/Catálogo de documentos PRL.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-09-17T14:14:00Z",
+      "title": "Catálogo de documentos PRL"
+    },
+    "154000198343": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000743923",
+      "folder_name": "Módulo PRL (documentación de prevención riesgos laborales)",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Módulo PRL (documentación de prevención riesgos laborales)/Solicitudes de documentación.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2024-09-17T14:42:39Z",
+      "title": "Solicitudes de documentación"
+    },
+    "154000235328": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Situación de Activos.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2025-08-18T10:59:11Z",
+      "title": "Situación de Activos"
+    },
+    "154000235678": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Aplicar tipo de cierre a Orden de Trabajo (Petición).md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2025-09-04T11:56:01Z",
+      "title": "Aplicar tipo de cierre a Orden de Trabajo (Petición)"
+    },
+    "154000238352": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Eventos.md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2025-10-01T12:46:48Z",
+      "title": "Eventos"
+    },
+    "154000239858": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570459",
+      "folder_name": "Flujos de trabajo",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Flujos de trabajo/Clasificación de Tipos de Falla según tipo de Petición (Orden de trabajo).md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2025-10-13T10:06:14Z",
+      "title": "Clasificación de Tipos de Falla según tipo de Petición (Orden de trabajo)"
+    },
+    "154000247591": {
+      "category_id": "154000119426",
+      "category_name": "Bruno GMAO by flexygo",
+      "folder_id": "154000570458",
+      "folder_name": "Versiones",
+      "last_generated_at": "2026-04-01T07:36:25Z",
+      "path": "docs/Bruno GMAO by flexygo/Versiones/Cambio de tipo de dato de ActionId- De INT a NVARCHAR(100).md",
+      "product": "Bruno GMAO",
+      "source_updated_at": "2026-01-12T16:14:49Z",
+      "title": "Cambio de tipo de dato de ActionId: De INT a NVARCHAR(100)"
+    }
+  },
+  "meta": {
+    "last_generated_at": "2026-04-01T07:36:25Z"
+  }
+}
