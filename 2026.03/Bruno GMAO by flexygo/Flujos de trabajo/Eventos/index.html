@@ -1245,7 +1245,6 @@
 <li>Se ejecuta la acción: Notificación, Creación de request o Log.</li>
 <li>Tras la ejecución, se registra un log en <code>MainPlan_EventLogs</code> y se actualiza el estado del evento a PROCESSED o ERROR según corresponda.</li>
 </ol>
-<p>*</p>
 <h3 id="visualizacion-de-eventos">Visualización de Eventos<a class="headerlink" href="#visualizacion-de-eventos" title="Permanent link">¶</a></h3>
 <p>Si tenemos habilitado el tipo de evento cuando ocurre se visualizará desde la vista del Activo o desde la vista de la Peticiópn en función de la categoría del tipo de evento:</p>
 <p>En Activos:</p>
@@ -1300,7 +1299,6 @@
 <p>Configuración de Notificación (Notification):</p>
 <table><thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead><tbody><tr><td><strong>TemplateId</strong></td><td>string</td><td>Nombre del template de email / aviso interno.</td></tr><tr><td><strong>Channels</strong></td><td>array</td><td>Canales de notificación: <code>email</code>, <code>notice</code>.</td></tr><tr><td><strong>Recipients</strong></td><td>array</td><td>Lista de destinatarios.</td></tr><tr><td><strong>Priority</strong></td><td>string</td><td>Prioridad del evento/notificación.</td></tr></tbody></table>
 
-<p>*</p>
 <h3 id="tipos-de-recipients-disponibles">Tipos de Recipients disponibles<a class="headerlink" href="#tipos-de-recipients-disponibles" title="Permanent link">¶</a></h3>
 <p>Los recipients determinan a qué usuarios o contactos se enviará la notificación. Se pueden combinar varios en la misma acción. El sistema permite tanto destinatarios estándar como específicos de GMAO.</p>
 <h3 id="recipients-estandar">Recipients estándar<a class="headerlink" href="#recipients-estandar" title="Permanent link">¶</a></h3>
@@ -1365,7 +1363,6 @@ Ejemplo:</li>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="p">]</span>
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>*</p>
 <h3 id="condiciones-condition">Condiciones (Condition)<a class="headerlink" href="#condiciones-condition" title="Permanent link">¶</a></h3>
 <ul>
 <li>Categoría ASSET : condiciones sobre <code>Assets</code>.</li>
@@ -1383,7 +1380,6 @@ Ejemplo:</li>
 <div class="language-sql highlight"><span class="filename">SQL</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">AssetId</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">AssetId</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Assets</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">AreaId</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Si la condición devuelve 0 filas, la acción se omite y se registra como Skipped.</p>
-<p>*</p>
 <h3 id="ejemplo-completo-de-json">Ejemplo completo de JSON<a class="headerlink" href="#ejemplo-completo-de-json" title="Permanent link">¶</a></h3>
 <div class="language-json highlight"><span class="filename">JSON</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"Actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1417,7 +1413,6 @@ Ejemplo:</li>
 </span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="w">  </span><span class="p">]</span>
 </span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>*</p>
 <h3 id="visualizar-notificaciones">Visualizar notificaciones<a class="headerlink" href="#visualizar-notificaciones" title="Permanent link">¶</a></h3>
 <p>Si el procesamiento de nuestros eventos tienen notificaciones nos aparecerán en la campanita de la pantalla principal (en caso del canal "notice" o directamente en el mail del recipient correspondiente:</p>
 <p>Notice</p>
@@ -1435,7 +1430,6 @@ Ejemplo:</li>
 <li>Los proveedores solo recibirán notificaciones si tienen <code>EnabledNotifications = 1</code>.</li>
 <li>Los contactos solo recibirán notificaciones si tienen <code>EnabledNotifications = 1</code>.</li>
 </ul>
-<p>*</p>
 <h3 id="beneficios-de-la-funcionalidad-de-eventos">Beneficios de la funcionalidad de eventos<a class="headerlink" href="#beneficios-de-la-funcionalidad-de-eventos" title="Permanent link">¶</a></h3>
 <ul>
 <li>Automatización de procesos repetitivos.</li>
@@ -1443,7 +1437,6 @@ Ejemplo:</li>
 <li>Disminución de tiempos de reacción.</li>
 <li>Configuración flexible y extensible.</li>
 </ul>
-<p>*</p>
 <h3 id="resumen-del-flujo-de-configuracion-de-nuevos-eventos">Resumen del flujo de configuración de nuevos eventos<a class="headerlink" href="#resumen-del-flujo-de-configuracion-de-nuevos-eventos" title="Permanent link">¶</a></h3>
 <ol>
 <li>Crear un tipo de evento en <code>EventsTypes</code>.</li>
