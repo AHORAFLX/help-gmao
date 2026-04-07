@@ -48,7 +48,6 @@ Para dar de alta damos a nuevo y rellenamos los campos necesarios:
   * Establecer Situación del Activo en: si indicamos aquí una situación de activo, al aplicar el tipo de cierre se pondrán los activos vinculados a esa orden en la situación seleccionada.
   * Bloquear Activo o Dar de Baja Activo: Cambia el estado de los activos vinculados a la orden a Bloqueado o Baja respectivamente.
 
- *
 
 ### Asignar tipos de cierre a tipos de solicitud 
 

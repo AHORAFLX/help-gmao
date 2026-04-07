@@ -35,8 +35,6 @@ En la pagina de edición de cada tipo de evento podemos modificar las acciones d
   5. Se ejecuta la acción: Notificación, Creación de request o Log.
   6. Tras la ejecución, se registra un log en `MainPlan_EventLogs` y se actualiza el estado del evento a PROCESSED o ERROR según corresponda.
 
- *
-
   
 
 ### Visualización de Eventos
@@ -139,9 +137,6 @@ Configuración de Notificación (Notification):
 
 <table><thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead><tbody><tr><td><strong>TemplateId</strong></td><td>string</td><td>Nombre del template de email / aviso interno.</td></tr><tr><td><strong>Channels</strong></td><td>array</td><td>Canales de notificación: <code>email</code>, <code>notice</code>.</td></tr><tr><td><strong>Recipients</strong></td><td>array</td><td>Lista de destinatarios.</td></tr><tr><td><strong>Priority</strong></td><td>string</td><td>Prioridad del evento/notificación.</td></tr></tbody></table>
 
- 
-
- *
 
 ### Tipos de Recipients disponibles
 
@@ -223,8 +218,6 @@ Ejemplo:
 }
 ```
 
- *
-
 ### Condiciones (Condition)
 
   * Categoría ASSET : condiciones sobre `Assets`.
@@ -247,7 +240,6 @@ AssetId IN (SELECT AssetId FROM Assets WHERE AreaId=5)
 
 Si la condición devuelve 0 filas, la acción se omite y se registra como Skipped.
 
- *
 
 ### Ejemplo completo de JSON
 
@@ -285,7 +277,6 @@ Si la condición devuelve 0 filas, la acción se omite y se registra como Skippe
 }
 ```
 
- *
 
 ### Visualizar notificaciones
 
@@ -322,7 +313,6 @@ Mail![](../../docs_assets/images/fypYYHSthRGq7mLflCWDNvc91-lVatxjGw.png)
   * Los proveedores solo recibirán notificaciones si tienen `EnabledNotifications = 1`.
   * Los contactos solo recibirán notificaciones si tienen `EnabledNotifications = 1`.
 
- *
 
 ### Beneficios de la funcionalidad de eventos
 
@@ -331,7 +321,6 @@ Mail![](../../docs_assets/images/fypYYHSthRGq7mLflCWDNvc91-lVatxjGw.png)
   * Disminución de tiempos de reacción.
   * Configuración flexible y extensible.
 
- *
 
 ### Resumen del flujo de configuración de nuevos eventos
 

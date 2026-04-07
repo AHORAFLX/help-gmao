@@ -4,8 +4,6 @@
 
 Este documento detalla la migración del campo `ActionId` desde un tipo de dato `INT` autoincremental a `NVARCHAR(100)` basado en GUIDs. Esta actualización mejora significativamente la sincronización de datos en entornos offline y elimina conflictos de identificadores en aplicaciones móviles desconectadas.
 
- *
-
 ### Motivación del Cambio
 
 ### Problema Original
@@ -13,7 +11,7 @@ Este documento detalla la migración del campo `ActionId` desde un tipo de dato 
 En el sistema GMAO, las aplicaciones móviles de técnicos funcionan en modo offline , permitiendo crear acciones (`Actions`) sin conexión a la base de datos central. El esquema anterior utilizaba:
     
     
-    ActionId INT IDENTITY(1,1) PRIMARY KEY
+ActionId INT IDENTITY(1,1) PRIMARY KEY
     
 
 Conflictos identificados:
@@ -25,10 +23,10 @@ Conflictos identificados:
 
 ### Solución Adoptada
 
-Cambiar `ActionId` a `NVARCHAR(100)` con GUIDs (Globally Unique Identifiers) :
+Cambiar `ActionId` a `NVARCHAR(100)` con GUIDs (Globally Unique Identifiers):
     
     
-    ActionId NVARCHAR(100) PRIMARY KEY
+ActionId NVARCHAR(100) PRIMARY KEY
     
 
 Ventajas:
@@ -39,7 +37,6 @@ Ventajas:
 ✅ Escalabilidad : Múltiples dispositivos pueden generar acciones simultáneamente sin conflictos  
 ✅ Trazabilidad : Un ActionId específico es rastreable desde su creación hasta el servidor
 
- *
 
 ### Cambios Implementados
 
@@ -64,10 +61,10 @@ Stored Procedures modificados (4+):
 
 Ejemplo de cambio en Actions:
     
-    
-     -- ANTES
 
 ```sql
+
+     -- ANTES
 ALTER TABLE Actions
     ALTER COLUMN ActionId INT NOT NULL;
      

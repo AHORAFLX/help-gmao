@@ -59,7 +59,6 @@ Automatización de cambios de situación de los activos.
 
 Se trata de configurar el cambio de situación de los activos, según el avance de las Órdenes de Trabajo, manteniendo actualizada la situación real de los activos sin intervención manual.
 
- *
 
 ### 1️⃣ ¿Qué hace esta funcionalidad?
 
@@ -109,7 +108,6 @@ Desasignación de un activo en una orden de trabajo:
 
   * Al igual que en la anulación, en el histórico se registra la desasignación para asegurar la trazabilidad.
 
- *
 
 ### 2️⃣ ¿Cómo se configura?
 
@@ -149,7 +147,6 @@ Importante:
 
   * Si no hay configuración, no se aplican cambios automáticos.
 
- *
 
 ### 3️⃣ Uso diario
 
@@ -189,7 +186,6 @@ Ejemplo:
 
   * Cambio doble: Compruebe que no existan reglas contradictorias.
 
- *
 
 ### 6️⃣ Mejores prácticas
 

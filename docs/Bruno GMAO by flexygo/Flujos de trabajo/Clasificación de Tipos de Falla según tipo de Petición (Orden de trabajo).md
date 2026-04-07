@@ -7,7 +7,6 @@ Esta clasificación mejora la trazabilidad de las incidencias y permite que, med
 
 El objetivo principal es estructurar la información técnica de las averías , de modo que los datos acumulados se conviertan en conocimiento útil para resolver futuras incidencias.
 
- *
 
 ###  2\. Estructura funcional
 
@@ -84,12 +83,9 @@ En la sección de Histórico de averías , el usuario podrá filtrar por:
 
   * Tipo de activo o área
 
-  *   
-
 El sistema mostrará las soluciones aplicadas anteriormente en averías similares.  
 En versiones futuras, este módulo se integrará con el componente de IA de recomendación , que propondrá automáticamente las soluciones más frecuentes o exitosas en casos equivalentes.
 
- *
 
 ###  5\. Relación con los activos
 
@@ -105,14 +101,6 @@ Esto permite una configuración adaptable:
 
   * Granularidad alta : se habilitan categorías y subcategorías específicas por área o tipo de equipo.
 
- *
-
-<table style="color: rgb(184, 49, 47);"><tbody><tr><td data-del-cell="true"></td><td data-del-cell="true"></td><td></td></tr></tbody></table>
-
- 
-
- *
-
 ###  6. Beneficios funcionales
 
   * ? Análisis predictivo: facilita la detección de patrones de fallas recurrentes.
@@ -122,5 +110,3 @@ Esto permite una configuración adaptable:
   * ? Indicadores de mantenimiento: permite agrupar estadísticas por tipo de falla.
 
   * ⚡ Agilidad en diagnóstico: el técnico puede consultar soluciones previas directamente desde la OT.
-
- *

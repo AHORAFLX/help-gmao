@@ -63,7 +63,6 @@ En el caso de que la base de datos del ERP la tengamos en una instancia distinta
 
 ![](../../docs_assets/images/cwi9HElIkBUpNo3b0hmK1KMdSNj0SuHt6A.png)
 
- *
 
   
 
