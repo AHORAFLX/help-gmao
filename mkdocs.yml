@@ -24,11 +24,6 @@ theme:
     - search.suggest
     - content.code.copy
 use_directory_urls: true
-# Your project navigation structure here â†“
-# nav:
-#   - Home: index.md
-#   - GettingStarted:
-#     - QuickStart: GettingStarted/QuickStart.md
 extra:
   version:
     provider: mike
@@ -50,7 +45,8 @@ extra_css:
   - docs_assets/fh-structural/fonts/flexygo/utils.css
   - docs_assets/fh-structural/fonts/flexygo/flexygo-icons.css
 
-  # Your project styles files here â†“
+  # Your project styles files here ↓
+  - stylesheets/custom.css
 
 extra_javascript:
   # Basic javascripts for every documentation project
@@ -68,7 +64,7 @@ extra_javascript:
   - javascripts/cultures/es.js
   - javascripts/cultures/en.js
 
-  # Your project js files here â†“
+  # Your project js files here ↓
 
 markdown_extensions:
   - toc:
@@ -78,7 +74,7 @@ markdown_extensions:
   - admonition
   - footnotes
   - abbr  # Abreviaciones con tooltips
-  - def_list  # Listas de definiciÃ³n
+  - def_list  # Listas de definición
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -104,10 +100,12 @@ markdown_extensions:
 plugins:
   - search
   - i18n:
-      default_language: es
       languages:
-        en: English
-        es: EspaÃ±ol
+        - locale: es
+          default: true
+          name: Español
+        - locale: en
+          name: English
   - glightbox:
       touchNavigation: true
       loop: false
