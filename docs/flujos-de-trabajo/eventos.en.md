@@ -1,35 +1,39 @@
 # Events
 
-## Overview
+Events automate actions on assets (Assets) and requests (Requests) when user-defined conditions are met. This page explains how they are processed, how to configure their actions, and how to see their results.
 
-The Events feature in Bruno GMAO lets you automate actions on assets (Assets) and requests (Requests) based on user-defined conditions. Each event can run one or more actions, such as:
+## What an event does
 
-- Sending notifications (by email or internal notice).
-- Creating a new request (Request) in the system.
-- Recording event logs in the history.
+Each event can run one or more actions:
 
-Events are managed in the `MainPlan_Events` table and are processed automatically by an events cron job. Each event has a type defined in `EventsTypes`, which includes its category (ASSET or REQUEST) and the actions to run in JSON format (`ProcessingActions`).
+- Send notifications (by email or internal notice).
+- Create a new request (Request).
+- Record event logs in the history.
 
-You can access the event types from the configuration page. From the event type list, you can enable or disable the generation of each event type or mute its notifications.
+Events are stored in the `MainPlan_Events` table and an events cron job processes them automatically. Each event has a type defined in `EventsTypes`, which includes its category (ASSET or REQUEST) and its actions in JSON format (`ProcessingActions`).
+
+## Manage event types
+
+Event types are available on the configuration page. From their list you can enable or disable the generation of each type, or mute its notifications.
 
 ![](../../docs_assets/images/nQxlpNAod5QCBHegXOzXkCQWPq6NEKpetg.png)
 
-On the edit page of each event type, you can modify the processing actions of the event type:
+On the edit page of each type you can modify its processing actions:
 
 ![](../../docs_assets/images/7Be2IN7SDiLQK-9_8BgZWaLMRxQohVYONw.png)
 
-## How it works
+## How an event is processed
 
-1. Events are registered in the `MainPlan_Events` table with basic information: `AssetId` or `RequestId`, detection date, and event type.
-2. The events cron job reads the pending events (`ProcessingStatus = 'PENDING'` and `Closed = 0`) and processes them sequentially.
-3. For each event, the actions defined in the `ProcessingActions` JSON of the event type are read.
-4. Each action is evaluated against its (optional) condition. It runs only if the condition returns *true*.
-5. The action is executed: Notification, Request creation, or Log.
-6. After execution, a log entry is recorded in `MainPlan_EventLogs` and the event status is updated to PROCESSED or ERROR as appropriate.
+1. The event is registered in `MainPlan_Events` with `AssetId` or `RequestId`, detection date, and event type.
+2. The cron job reads the pending events (`ProcessingStatus = 'PENDING'` and `Closed = 0`) and processes them sequentially.
+3. For each event, it reads the actions in the `ProcessingActions` JSON of its type.
+4. It evaluates the (optional) condition of each action. The action runs only if it returns *true*.
+5. It runs the action: notification, request creation, or log.
+6. It records a log entry in `MainPlan_EventLogs` and updates the event status to PROCESSED or ERROR.
 
-## Viewing events
+## View events
 
-If the event type is enabled, when an event occurs it is displayed in the Asset view or in the Request view, depending on the category of the event type.
+If the event type is enabled, the event is displayed in the Asset view or the Request view, depending on the category of the type.
 
 **In Assets**
 
@@ -43,51 +47,50 @@ In both cases, the list of events linked to the asset or request is displayed:
 
 ![](../../docs_assets/images/4JGg9zwqDnULswDn-hlKuXiizPqxPh1H-w.png)
 
-From the Log button you can access the event's processing log data (advanced users):
+The Log button opens the event's processing log data (for advanced users):
 
 ![](../../docs_assets/images/G4RT90AO3LG8AtFnM7k1pXAUZel1wDhH3g.png)
 
-## Configuring ProcessingActions
+## Configure ProcessingActions
 
-Each event type can have several actions defined in JSON under the `ProcessingActions` field.
+Each event type defines its actions in JSON, in the `ProcessingActions` field.
 
-### General structure
-
-```json
-{
-  "Actions": [
+??? example "General JSON structure"
+    ```json
     {
-      "Action": "SEND_NOTIFICATION",
-      "Condition": "CriticalityId > 2 AND AssetId IN (SELECT AssetId FROM Assets WHERE AreaId=5)",
-      "Notification": {
-        "TemplateId": "GMAO_EVENT_ASSET",
-        "Channels": ["email", "notice"],
-        "Recipients": [
-          { "Type": "role", "RoleId": "admins" },
-          { "Type": "user", "UserId": 101 },
-          { "Type": "email", "Email": "external@example.com" }
-        ],
-        "Priority": "HIGH"
-      }
-    },
-    {
-      "Action": "CREATE_REQUEST",
-      
-      "Parameters": {
-        "RequestType": "PRE",
-        "Description": "Evento automático - revisión crítica de activo"
-      }
-    },
-    {
-      "Action": "LOG_EVENT",
-      "Condition": null,
-      "Parameters": {
-        "Message": "Evento logueado automáticamente"
-      }
+      "Actions": [
+        {
+          "Action": "SEND_NOTIFICATION",
+          "Condition": "CriticalityId > 2 AND AssetId IN (SELECT AssetId FROM Assets WHERE AreaId=5)",
+          "Notification": {
+            "TemplateId": "GMAO_EVENT_ASSET",
+            "Channels": ["email", "notice"],
+            "Recipients": [
+              { "Type": "role", "RoleId": "admins" },
+              { "Type": "user", "UserId": 101 },
+              { "Type": "email", "Email": "external@example.com" }
+            ],
+            "Priority": "HIGH"
+          }
+        },
+        {
+          "Action": "CREATE_REQUEST",
+          
+          "Parameters": {
+            "RequestType": "PRE",
+            "Description": "Evento automático - revisión crítica de activo"
+          }
+        },
+        {
+          "Action": "LOG_EVENT",
+          "Condition": null,
+          "Parameters": {
+            "Message": "Evento logueado automáticamente"
+          }
+        }
+      ]
     }
-  ]
-}
-```
+    ```
 
 ### Action fields
 
@@ -95,7 +98,7 @@ Each event type can have several actions defined in JSON under the `ProcessingAc
 |---|---|---|
 | **Action** | string | Type of action to run. Options: `SEND_NOTIFICATION`, `CREATE_REQUEST`, `LOG_EVENT`. |
 | **Condition** | string | SQL condition that must be met for the action to run. Optional. |
-| **Notification** | object | Notification configuration object (only for `SEND_NOTIFICATION`). |
+| **Notification** | object | Notification configuration (only for `SEND_NOTIFICATION`). |
 | **Parameters** | object | Additional parameters depending on the action type. |
 
 ### Notification configuration
@@ -109,67 +112,9 @@ Fields of the `Notification` object:
 | **Recipients** | array | List of recipients. |
 | **Priority** | string | Priority of the event/notification. |
 
-## Available recipient types
+### Conditions
 
-Recipients determine which users or contacts the notification is sent to. You can combine several in the same action. The system supports both standard recipients and GMAO-specific ones.
-
-### Standard recipients
-
-| Type | Description | Example |
-|---|---|---|
-| **user** | A specific Bruno GMAO system user, identified by their `UserId`. | `{ "Type": "user", "UserId": 101 }` |
-| **role** | All users who have a given role assigned in the system. | `{ "Type": "role", "RoleId": "Manager" }` |
-| **employee** | A specific employee from the employee database, identified by `EmployeeId`. | `{ "Type": "employee", "EmployeeId": 2001 }` |
-| **email** | An external email address, with no need for it to exist as a user or employee in the system. | `{ "Type": "email", "Email": "external@example.com" }` |
-
-### GMAO-specific recipients
-
-| Type | Description |
-|---|---|
-| `asset_contacts` | All contacts defined on the event's asset (`Asset`). |
-| `asset_responsible` | The user or group configured as the main person responsible for the asset. |
-| `request_contacts` | All contacts linked to the request (`Request`). |
-| `request_planning_resources` | The resources assigned in the request's planning. |
-| `request_labor_resources` | The labor resources that have already logged hours on the request. |
-| `request_assets_contacts` | Contacts of the assets linked to the request. |
-
-!!! example "Notification to roles, users, and external emails"
-    ```json
-    {
-      "Recipients": [
-        { "Type": "role", "RoleId": "Manager" },
-        { "Type": "user", "UserId": 101 },
-        { "Type": "email", "Email": "supervisor@empresa.com" }
-      ]
-    }
-    ```
-
-!!! example "Notification to employees and request resources"
-    ```json
-    {
-      "Recipients": [
-        { "Type": "employee", "EmployeeId": 2001 },
-        { "Type": "employee", "EmployeeId": 2002 },
-        { "Type": "request_planning_resources" },
-        { "Type": "request_labor_resources" }
-      ]
-    }
-    ```
-
-!!! example "Notification to asset contacts"
-    ```json
-    {
-      "Recipients": [
-        { "Type": "asset_responsible" },
-        { "Type": "asset_contacts" },
-        { "Type": "request_assets_contacts" }
-      ]
-    }
-    ```
-
-## Conditions
-
-`Condition` field:
+The `Condition` field is evaluated against the table that matches the category of the event type:
 
 - **ASSET category**: conditions on `Assets`.
 
@@ -191,7 +136,7 @@ Recipients determine which users or contacts the notification is sent to. You ca
 
 If the condition returns 0 rows, the action is skipped and logged as Skipped.
 
-!!! example "Complete JSON example"
+??? example "Complete JSON example"
     ```json
     {
       "Actions": [
@@ -226,43 +171,99 @@ If the condition returns 0 rows, the action is skipped and logged as Skipped.
     }
     ```
 
-## Viewing notifications
+## Recipient types
 
-If the processing of your events includes notifications, they appear in the bell icon on the main screen (for the "notice" channel) or directly in the email inbox of the corresponding recipient.
+Recipients determine who receives the notification. You can combine several in the same action, both standard and GMAO-specific.
+
+### Standard recipients
+
+| Type | Description | Example |
+|---|---|---|
+| **user** | A specific Bruno GMAO system user, identified by their `UserId`. | `{ "Type": "user", "UserId": 101 }` |
+| **role** | All users who have a given role assigned in the system. | `{ "Type": "role", "RoleId": "Manager" }` |
+| **employee** | A specific employee from the employee database, identified by `EmployeeId`. | `{ "Type": "employee", "EmployeeId": 2001 }` |
+| **email** | An external email address, with no need for it to exist as a user or employee in the system. | `{ "Type": "email", "Email": "external@example.com" }` |
+
+### GMAO-specific recipients
+
+| Type | Description |
+|---|---|
+| `asset_contacts` | All contacts defined on the event's asset (`Asset`). |
+| `asset_responsible` | The user or group configured as the main person responsible for the asset. |
+| `request_contacts` | All contacts linked to the request (`Request`). |
+| `request_planning_resources` | The resources assigned in the request's planning. |
+| `request_labor_resources` | The labor resources that have already logged hours on the request. |
+| `request_assets_contacts` | Contacts of the assets linked to the request. |
+
+??? example "Recipient combination examples"
+    **Roles, users, and external emails**
+
+    ```json
+    {
+      "Recipients": [
+        { "Type": "role", "RoleId": "Manager" },
+        { "Type": "user", "UserId": 101 },
+        { "Type": "email", "Email": "supervisor@empresa.com" }
+      ]
+    }
+    ```
+
+    **Employees and request resources**
+
+    ```json
+    {
+      "Recipients": [
+        { "Type": "employee", "EmployeeId": 2001 },
+        { "Type": "employee", "EmployeeId": 2002 },
+        { "Type": "request_planning_resources" },
+        { "Type": "request_labor_resources" }
+      ]
+    }
+    ```
+
+    **Asset contacts**
+
+    ```json
+    {
+      "Recipients": [
+        { "Type": "asset_responsible" },
+        { "Type": "asset_contacts" },
+        { "Type": "request_assets_contacts" }
+      ]
+    }
+    ```
+
+## View notifications
+
+Notifications on the "notice" channel appear in the bell icon on the main screen. Email notifications go directly to the recipient's inbox.
 
 **Notice**
 
 ![](../../docs_assets/images/hU-dwNiCPm42Utjqy83yyRRfecaZwW-aWw.png)
 
-If you click the notice, it takes you to the Asset or the Request, depending on the event type.
+Clicking the notice opens the Asset or the Request, depending on the event type.
 
 **Mail**
 
 ![](../../docs_assets/images/fypYYHSthRGq7mLflCWDNvc91-lVatxjGw.png)
 
-## Important considerations
+## Rules to keep in mind
 
-- The condition is evaluated against the corresponding table according to the category (ASSET → Assets, REQUEST → Requests).
-- Subqueries must be self-contained and return valid values.
-- `SEND_NOTIFICATION` requires at least one channel and one recipient.
-- `CREATE_REQUEST` lets you define arbitrary parameters that are then passed to the creation process.
-- All processed events generate a record in `MainPlan_EventLogs` with a status of executed, skipped, or error.
-- Notifications can be sent by email and internal notice simultaneously.
-- Suppliers only receive notifications if they have `EnabledNotifications = 1`.
-- Contacts only receive notifications if they have `EnabledNotifications = 1`.
+!!! warning "Who receives notifications"
+    Suppliers and contacts only receive notifications if they have `EnabledNotifications = 1`.
 
-## Benefits of the events feature
+- **Conditions**: evaluated against the table of the category (ASSET → Assets, REQUEST → Requests).
+- **Subqueries**: must be self-contained and return valid values.
+- **`SEND_NOTIFICATION`**: requires at least one channel and one recipient. It can send by email and internal notice at the same time.
+- **`CREATE_REQUEST`**: lets you define arbitrary parameters that are passed to the creation process.
+- **Logging**: all processed events generate a record in `MainPlan_EventLogs` with a status of executed, skipped, or error.
 
-- Automation of repetitive processes.
-- Improved internal and external communication.
-- Shorter reaction times.
-- Flexible and extensible configuration.
-
-## Summary of the configuration flow for new events
+## Create a new event type
 
 1. Create an event type in `EventsTypes`.
 2. Assign a category: ASSET or REQUEST.
 3. Define the `ProcessingActions` JSON with the desired actions.
 4. Register events in `MainPlan_Events` (manually or from other processes).
-5. Add a new trigger to generate the new event.
-6. The events cron job automatically processes each event, evaluating conditions and running the configured actions.
+5. Add a trigger that generates the new event.
+
+From then on, the cron job processes each event, evaluates the conditions, and runs the configured actions.

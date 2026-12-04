@@ -1,31 +1,42 @@
 # Catálogo de documentos
 
+El catálogo reúne todos los documentos de PRL, actuales e históricos. Úsalo para consultar un documento, revisar su estado y saber cuál es el vigente para enviar a cada receptor.
+
 ## Catálogo general de documentos
 
-En el catálogo de documentos están disponibles todos los documentos relacionados con la funcionalidad de PRL, ya sean actuales o del histórico.
+### Tipo de documento y estados
 
-La información principal de un documento es el tipo de documento al que está vinculado, ya que la información de ese tipo indica cómo se comporta el documento, básicamente en tres aspectos:
+La información principal de un documento es su tipo, porque el tipo define cómo se comporta el documento en tres aspectos:
 
-- A qué objeto se vincula: Compañía o Empleado.
-- Si requiere un archivo adjunto para ser un documento válido.
-- Si tiene control de caducidad.
+- **Objeto vinculado**: Compañía o Empleado.
+- **Adjunto**: si requiere un archivo adjunto para ser válido.
+- **Caducidad**: si tiene control de caducidad.
 
-Además, es importante conocer los distintos estados en los que puede estar un documento:
+Un documento puede estar en uno de estos estados:
 
-- **Borrador**: es el estado inicial en el que se crea un documento. En este estado el documento se puede gestionar, pero no se puede enviar al receptor.
-- **Aceptado**: en este estado el documento ya puede ser enviado al receptor que lo solicite. A este estado se accede desde un documento en estado borrador al que se aplica el proceso `Aceptar documento`. Además de modificar el estado, este proceso comprueba que se cumplen los requisitos que establece su tipo:
-  - Tiene archivo adjunto, si lo requiere.
-  - Tiene fecha de caducidad, si lo requiere.
-  - Está vinculado a un objeto emisor (empleado o compañía).
-- **Obsoleto**: documento cuya fecha de caducidad ha pasado.
+| Estado | Descripción |
+|---|---|
+| **Borrador** | Estado inicial al crear un documento. Se puede gestionar, pero no se puede enviar al receptor. |
+| **Aceptado** | El documento ya puede enviarse al receptor que lo solicite. Se llega a este estado desde un borrador aplicando el proceso `Aceptar documento`. |
+| **Obsoleto** | Documento cuya fecha de caducidad ha pasado. |
 
-Desde el menú principal, dentro del apartado `PRL`, se accede al catálogo de documentos:
+Además de cambiar el estado, el proceso `Aceptar documento` comprueba que se cumplen los requisitos del tipo:
 
-![](../../docs_assets/images/HAqystyPPWn9nkIJwo2Miv5oFrAp92TTDg.png)
+- Tiene archivo adjunto, si lo requiere.
+- Tiene fecha de caducidad, si lo requiere.
+- Está vinculado a un objeto emisor (empleado o compañía).
 
-Desde la lista se puede acceder a cada uno de los documentos:
+### Abrir el catálogo y un documento
 
-![](../../docs_assets/images/bO4Dngcxi4iJR6yCIlzVspSBgmbF9Yr9Hg.png)
+1. En el menú principal, entra en el apartado `PRL` y abre el catálogo de documentos.
+
+    ![](../../docs_assets/images/HAqystyPPWn9nkIJwo2Miv5oFrAp92TTDg.png)
+
+2. En la lista, abre el documento que quieras consultar.
+
+    ![](../../docs_assets/images/bO4Dngcxi4iJR6yCIlzVspSBgmbF9Yr9Hg.png)
+
+### Campos del documento
 
 | Campo | Descripción |
 |---|---|
@@ -40,26 +51,30 @@ Desde la lista se puede acceder a cada uno de los documentos:
 
 ## Enlaces a documentación actual
 
-Con el tiempo, documentos que han sido válidos dejan de serlo porque se reemplazan con versiones más recientes del mismo tipo de documento y emisor.
+Con el tiempo, un documento válido deja de serlo porque lo reemplaza una versión más reciente del mismo tipo de documento y emisor. El enlace a documentación actual da el documento vigente de cada tipo de documento para cada emisor.
 
-!!! example "Ejemplo"
-    La revisión médica de la empleada Ana García puede tener una vigencia de 1 año. Cuando pasen 5 años, el catálogo tendrá 5 documentos de revisión médica de Ana García, pero al seleccionar los documentos a enviar se quiere que se envíe el de la última revisión médica. A esto se le llama enlace al documento actual. Dicho de otra forma, este enlace da el documento vigente de cada tipo de documento para cada uno de los emisores.
+??? example "Ejemplo"
+    La revisión médica de la empleada Ana García puede tener una vigencia de 1 año. Cuando pasen 5 años, el catálogo tendrá 5 documentos de revisión médica de Ana García, pero al seleccionar los documentos a enviar se quiere que se envíe el de la última revisión médica. Ese es el enlace al documento actual.
 
-La lista de enlaces a documentación actual muestra la documentación que hay que contemplar para enviar a los receptores, es decir, la combinación de todos los tipos de documento y todos los emisores, exista o no el documento.
+### Lista de enlaces
 
-En la captura inferior se puede ver que, para el empleado Ana García, el documento DNI es NO VÁLIDO. Esto puede deberse a dos motivos:
+La lista muestra la documentación que hay que contemplar para enviar a los receptores: la combinación de todos los tipos de documento y todos los emisores, exista o no el documento.
 
-1. Todavía no se ha generado el documento de ese tipo de documento (DNI) y ese emisor (Ana García).
-2. El documento ya existe, pero no es válido para el envío. Normalmente será porque no tiene el archivo adjunto o es un documento vencido.
+En la captura inferior, para el empleado Ana García, el documento DNI es NO VÁLIDO. Puede deberse a dos motivos:
 
-Para el caso 1, hay un botón en la cabecera que, una vez marcados los registros que no tienen el documento generado, los crea de forma masiva.
+1. Todavía no se ha generado el documento de ese tipo (DNI) y ese emisor (Ana García).
+2. El documento existe, pero no es válido para el envío. Normalmente porque no tiene archivo adjunto o está vencido.
+
+Para el caso 1, marca los registros que no tienen el documento generado y pulsa el botón de la cabecera para crearlos de forma masiva.
 
 ![](../../docs_assets/images/6YrwVWtDsOJ8cd_5JZ7ow15OyxBk0kAU0Q.png)
 
-Al entrar en un enlace de documento actual se puede ver el documento actual y el resto de documentos del histórico de ese tipo de documento y ese emisor:
+### Histórico de un documento
+
+Al entrar en un enlace de documento actual se ve el documento actual y el resto de documentos del histórico de ese tipo de documento y ese emisor:
 
 ![](../../docs_assets/images/JOsz2lQr5XXlt-49Cao1w15o3b2Z64baUw.png)
 
-Las tarjetas con la información de cada documento aparecen por orden de fecha descendente. La primera, con un borde resaltado, es el documento con vigencia actual y, por tanto, el que la aplicación propone para su envío al receptor.
+Las tarjetas aparecen por orden de fecha descendente. La primera, con borde resaltado, es el documento con vigencia actual y, por tanto, el que la aplicación propone enviar al receptor.
 
-Pulsando en cada tarjeta se accede al documento en cuestión.
+Pulsa una tarjeta para abrir el documento.

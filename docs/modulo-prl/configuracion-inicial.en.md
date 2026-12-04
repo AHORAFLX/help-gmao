@@ -1,14 +1,16 @@
 # PRL initial setup
 
-## Enabling parameters
+This page explains how to prepare Bruno to manage PRL documentation. Follow it once, before you create or send documents.
 
-To enable the PRL documentation management feature, enable the `PRL_Activate` parameter in `Configuración > Parámetros`.
+## Enable parameters
 
-![](../../docs_assets/images/U2uC4C59hijS7wBOLwO5327eNTpvbL6QNg.png)
+1. Go to `Configuración > Parámetros` and enable the `PRL_Activate` parameter.
 
-In addition, you must assign an email configuration so that the application can send the PRL module documentation emails to requesters:
+    ![](../../docs_assets/images/U2uC4C59hijS7wBOLwO5327eNTpvbL6QNg.png)
 
-![](../../docs_assets/images/FwtFeXH1dOxtqq4gmZD-lVW7whBfSlFpew.png)
+2. Assign an email configuration so that the application can send the PRL module documentation emails to requesters.
+
+    ![](../../docs_assets/images/FwtFeXH1dOxtqq4gmZD-lVW7whBfSlFpew.png)
 
 The administrator can create the email account from the development settings:
 
@@ -16,13 +18,13 @@ The administrator can create the email account from the development settings:
 
 ![](../../docs_assets/images/Cz8k-j4rNsAJr4z8ceQWf3tuJc7D1JQs4w.png)
 
-Also, as in any Flexygo application, to configure the email account the application uses to send internal notifications, whether from the documentation module or any other Bruno GMAO feature, you must define the email account in the `webconfig`:
+As in any Flexygo application, the email account the application uses for internal notifications is defined in the `webconfig`. This applies to the documentation module and to any other Bruno GMAO feature:
 
 ![](../../docs_assets/images/hyds_LXbipjsreGZ33Uu_IG1unsJDDwnXQ.png)
 
-## Creating document types
+## Create document types
 
-You must define each document type a requester may need. The document type defines how the documents assigned to that type behave:
+Define each document type a requester may need. The type sets how the documents assigned to it behave.
 
 ![](../../docs_assets/images/t1ew39xP3m5PI5IKECwxDZ_e1lvy4plclg.png)
 
@@ -52,56 +54,65 @@ From the main menu node you access the list of PRL document types:
 
 ![](../../docs_assets/images/vPby4ClvlrNHUIjFT5nbt1UwRE8EbxTLWQ.png)
 
-## Enabling internal companies (documentation issuers)
+## Enable internal companies (documentation issuers)
 
-You must specify which companies belonging to internal organizations you want to distribute documentation for.
+Specify which companies belonging to internal organizations you want to distribute documentation for.
 
-To do this, select an internal organization, select the company you want to enable, open its record, and check the `PRL` option.
+1. Select an internal organization.
+2. Select the company you want to enable and open its record.
+3. Check the `PRL` option.
 
-![](../../docs_assets/images/2DYmNDjbt_olfh0BODcWHbKD7-G2xYWo2Q.png)
+    ![](../../docs_assets/images/2DYmNDjbt_olfh0BODcWHbKD7-G2xYWo2Q.png)
 
-In the `Acciones` button there is a `Generar documentación faltante` process, which generates all the company's missing documents for the document types linked to companies. The list of generated documents is shown at the bottom:
+4. In the `Acciones` button, run the `Generar documentación faltante` process. It generates all the company's missing documents for the document types linked to companies.
+
+The list of generated documents is shown at the bottom:
 
 ![](../../docs_assets/images/YK9_Q4sWaa6nU5lUoIhBKMdPlCATJ2bX1A.png)
 
-## Enabling employees (documentation issuers)
+## Enable employees (documentation issuers)
 
-As with companies, you must specify which employees you want to issue documentation for to requesters.
+As with companies, specify which employees you want to issue documentation for to requesters.
 
 ![](../../docs_assets/images/1w6F4XJLGM4dNGAcHsPRkuLlzUJroy9Fsw.png)
 
-Open the employee in question, enable the `PRL` option, and generate the documents with the `Generar documentación faltante` process of the `Acciones` button.
+1. Open the employee.
+2. Enable the `PRL` option.
+3. Run the `Generar documentación faltante` process from the `Acciones` button.
 
-## Enabling external work centers (documentation recipients)
+## Enable external work centers (documentation recipients)
 
-Requesters or documentation recipients are the work centers linked to external organizations. When you open an external work center, enable the `PRL` option.
+Requesters or documentation recipients are the work centers linked to external organizations.
 
-![](../../docs_assets/images/f9DplGU5svzZZq8zZyQoJ2xnkbMvmsggGw.png)
+1. Open the external work center.
+2. Enable the `PRL` option.
 
-Once enabled, an option appears to specify the documentation transfer method that work center uses:
+    ![](../../docs_assets/images/f9DplGU5svzZZq8zZyQoJ2xnkbMvmsggGw.png)
 
-![](../../docs_assets/images/shg4v5Ajc4GyFalclLsINkQrPwMpJjmr8g.png)
+3. Specify the documentation transfer method that work center uses. The option appears once `PRL` is enabled.
 
-There are two options available, which differ in the information to enter.
+    ![](../../docs_assets/images/shg4v5Ajc4GyFalclLsINkQrPwMpJjmr8g.png)
 
-### Email transfer type
+The two methods differ in the information you must enter.
 
-Only the destination email address the documentation must be sent to is requested.
+=== "Email"
 
-![](../../docs_assets/images/wbYmut4eOhrQg4t2fzH8gvTJ66ZvE5uvqw.png)
+    Only the destination email address the documentation must be sent to is requested.
 
-### Platform transfer type
+    ![](../../docs_assets/images/wbYmut4eOhrQg4t2fzH8gvTJ66ZvE5uvqw.png)
 
-![](../../docs_assets/images/YgNojYjdhO7RDek6_wWbQCGfl64QQHuhYQ.png)
+=== "Platform"
 
-- Select a platform from those already created, or create one on the spot with the `+` option.
-- As a reminder, if you consider it useful, enter the username and password to access the platform.
-- If you want to set a recurrence so that the application warns you that documentation must be renewed on the platform, enter the frequency and the last and next review dates.
+    ![](../../docs_assets/images/YgNojYjdhO7RDek6_wWbQCGfl64QQHuhYQ.png)
 
-### Enabling documentation issuers per work center
+    - **Platform**: select one of those already created, or create one on the spot with the `+` option.
+    - **Username and password**: optional, as a reminder for accessing the platform.
+    - **Recurrence**: if you want the application to warn you that documentation must be renewed on the platform, enter the frequency and the last and next review dates.
 
-For each external work center that requests documentation, you must specify which issuers it can be issued documentation for; in our case, which of our own companies and employees. This is done from the work center record, in the corresponding modules:
+## Enable documentation issuers per work center
+
+For each external work center that requests documentation, specify which issuers it can be issued documentation for; in our case, which of our own companies and employees. Do this from the work center record, in the corresponding modules:
 
 ![](../../docs_assets/images/pGu6t_-1paANb6f4WBwqnIVYykPeuR78bQ.png)
 
-This way, when calculating missing documentation, it is only done for the company that provides services to it and for the employees of our company who access its facilities, and not for the rest of the employees.
+This way, when calculating missing documentation, only the company that provides services to the work center and the employees of our company who access its facilities are considered, not the rest of the employees.

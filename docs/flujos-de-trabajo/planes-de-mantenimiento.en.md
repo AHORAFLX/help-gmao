@@ -1,209 +1,229 @@
 # Maintenance plans
 
-Maintenance plans (MPs) make up the preventive maintenance of assets.
+A maintenance plan (MP) defines the preventive maintenance of an asset: which interventions must be done and how often. You need it so the review calculation can generate preventive jobs.
 
-They are strategies and programs designed to ensure the efficient, long-lasting operation of equipment, machinery, facilities, or other assets in an organization. These plans are essential to guarantee the availability, reliability, and optimal performance of assets throughout their life cycle.
+- **MP intervention**: each action performed on the asset throughout its life cycle.
+- **Trigger** (*Disparador*): the recurrence setting of each intervention within the MP. It tells the review calculation when to create a preventive review job.
 
-An MP consists of a list of interventions that represent the different types of actions we must perform on the asset throughout its life cycle. In each MP intervention, the recurrence of that intervention within that MP is configured; we call this configuration a *Trigger* (*Disparador*).
+## Create a maintenance plan
 
-These triggers tell us when to create preventive review jobs for the asset during the review calculation.
-
-## Creating a maintenance plan
+Fill in the fields of the creation form:
 
 ![](../../docs_assets/images/DLCgT5TOsc3LFyNuPPhQ5Ntg_JMzwe_QmA.png)
 
 | Field | Description |
 |---|---|
-| **Descripción** | Name we give to the maintenance plan. |
-| **Fecha** | Creation date of the maintenance plan. |
-| **Tipo de Activo** | (Optional) We can link the MP to an asset type so that, when adding interventions, only the interventions linked to that asset type are shown. |
-| **Deshabilitado** | If we disable a maintenance plan, it is no longer taken into account when calculating preventive reviews. |
-| **Observaciones** | (Optional) Comments and notes for information purposes. |
+| **Descripción** | Name of the maintenance plan. |
+| **Fecha** | Creation date of the plan. |
+| **Tipo de Activo** | (Optional) Links the MP to an asset type. When adding interventions, only those of that type are shown. |
+| **Deshabilitado** | A disabled plan is no longer taken into account when calculating preventive reviews. |
+| **Observaciones** | (Optional) Informational comments. |
 
-## Assigning interventions
+## Assign interventions to the plan
 
-!!! note "Note"
-    For more information about interventions and tasks, see the following link: [Interventions and Tasks](intervenciones-y-tareas.md)
+For more information about interventions and tasks, see [Interventions and Tasks](intervenciones-y-tareas.md).
+
+Add interventions from the interventions tab of the MP:
 
 ![](../../docs_assets/images/5NUrmtiU9GaBet7A9JV8uBGIrq2CpskBxw.png)
 
-When assigning interventions to the MP, there are 3 options:
+There are 3 ways to assign them:
 
-- **Catálogo**: shows the list of interventions from the intervention catalog. If the MP is linked to an asset type, it only shows the interventions of that asset type. With this option, we are linking the catalog intervention itself; therefore, if the intervention is modified in the catalog, you are automatically modifying that intervention in all the MPs where it was assigned this way.
-- **Importar/Clonar**: works like the previous option, except that here we are not linking the catalog intervention itself; instead, we first make a copy and link that copy. Therefore, it is not affected if that intervention is modified in the intervention catalog.
-- **Nuevo**: with this option, instead of selecting existing interventions, we can create them on the spot and leave them linked.
+| Option | What it does | Effect of changing the intervention in the catalog |
+|---|---|---|
+| **Catálogo** | Shows the interventions from the catalog (only those of the asset type if the MP has one) and links the intervention itself. | It changes in all MPs where it was assigned this way. |
+| **Importar/Clonar** | Makes a copy of the catalog intervention and links the copy. | The MP is not affected. |
+| **Nuevo** | Creates the intervention on the spot and leaves it linked. | Not applicable. |
 
-## Intervention configuration: triggers and tasks
+## Configure tasks and triggers
 
-When we open the intervention configuration, we see two tabs: *Disparadores* (Triggers) and *Tareas* (Tasks).
+When you open the configuration of an MP intervention, you see two tabs: *Disparadores* (Triggers) and *Tareas* (Tasks).
 
-### Tasks
+### Intervention tasks
 
-When we link an intervention to the MP using the Catálogo or Importar/Clonar option, if the intervention has a list of tasks defined, they are imported into the configuration of that MP's intervention. Otherwise, no tasks appear and we have to create or assign them manually.
+If you link the intervention with **Catálogo** or **Importar/Clonar** and it has tasks defined, they are imported into the MP intervention. If it has no tasks, create or assign them manually.
 
 ![](../../docs_assets/images/0iErq6TZfbV1AXTp1QXTEbMnFyuYoA0VmA.png)
 
 To add tasks manually, there are 3 options:
 
-- **Catálogo**: shows the list of tasks from the task catalog. With this option, we are linking the catalog task itself; therefore, if the task is modified in the catalog, you are automatically modifying that task in all the MP interventions where it was assigned this way.
-- **Importar/Clonar**: works like the previous option, except that here we are not linking the catalog task itself; instead, we first make a copy and link that copy. Therefore, it is not affected if that task is modified in the task catalog.
-- **Nuevo**: with this option, instead of selecting existing tasks, we can create them on the spot and leave them linked to the MP intervention.
+| Option | What it does | Effect of changing the task in the catalog |
+|---|---|---|
+| **Catálogo** | Shows the tasks from the task catalog and links the task itself. | It changes in all MP interventions where it was assigned this way. |
+| **Importar/Clonar** | Makes a copy of the catalog task and links the copy. | The intervention is not affected. |
+| **Nuevo** | Creates the task on the spot and leaves it linked to the MP intervention. | Not applicable. |
 
-From this same screen, we can create, delete, or modify the inputs associated with the tasks.
+From the same screen you can create, delete, or modify the inputs associated with the tasks. Tasks are carried over to the WOs generated from the MP intervention.
 
-These tasks are carried over to the WOs generated from these MP interventions.
+### Common trigger fields
 
-### Triggers
-
-In the triggers, we specify the information the review calculation needs to know when to create review jobs from each MP intervention.
-
-All triggers share a common section:
+In the triggers, you specify the information the review calculation needs to know when to create review jobs from each intervention. All triggers share these fields:
 
 ![](../../docs_assets/images/SOCZNuc-W7_OAKSq21krHvFFc2vpOhSRnw.png)
 
 | Field | Description |
 |---|---|
-| **Tipo de disparador** | Defines how the review is triggered. The available types are described in the following table. |
-| **Fecha Activación** | Date from which this trigger takes effect and can start generating preventive review jobs. |
-| **Petición automática** | The preventive review calculation creates planned jobs from which the user can generate WOs (work order requests). If this option is enabled, the linked WO is also created at the moment the planned job is generated. |
-| **Aceptar al crear** | (Shown if Petición automática is enabled). If we enable this option, the WO is set to Accepted status when it is created. If we do not enable it, the WO is created in Generated status. |
-| **Deshabilitado** | We can disable the trigger to leave it inactive so that it is not taken into account in the review calculation. |
+| **Tipo de disparador** | Defines how the review is triggered (see the types below). |
+| **Fecha Activación** | Date from which the trigger takes effect and can generate preventive review jobs. |
+| **Petición automática** | The review calculation creates planned jobs, from which the user generates WOs (work order requests). If you enable this option, the linked WO is created at the same time as the planned job. |
+| **Aceptar al crear** | (Shown if Petición automática is enabled). The WO is created in Accepted status. If not enabled, it is created in Generated status. |
+| **Deshabilitado** | Leaves the trigger inactive: it is not taken into account in the review calculation. |
 
 Trigger types:
 
 | Type | Description |
 |---|---|
-| **Fechas** | Triggers that measure based on elapsed time. |
-| **Contador** | Triggers that measure based on the accumulation of cycles of a cumulative meter. |
-| **Medidor** | Triggers that run when a reading from a non-cumulative meter falls outside the allowed range. |
-| **Eventos** | Triggers that run when a certain event occurs in the system. These events must be defined beforehand. |
+| **Fechas** | Measures elapsed time. |
+| **Contador** | Measures the accumulation of cycles of a cumulative meter. |
+| **Medidor** | Runs when a reading from a non-cumulative meter falls outside the allowed range. |
+| **Eventos** | Runs when a certain system event occurs. Events must be defined beforehand. |
 
-**DATE trigger type**
+### Configure each trigger type
 
-![](../../docs_assets/images/ulxVCaz8k-G0WKoY91XN7LjEz5i_8rpTaw.png)
+=== "Date"
 
-| Field | Description |
-|---|---|
-| **Frecuencia** | The time unit or frequency we count in. Options: Day, Week, Month, Year, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. |
-| **Número de frecuencia** | Every how many frequency units the trigger must run. |
-| **Días antes de la planificación** | How many days before the trigger is met we want the planned review job to be generated automatically. This basically specifies how far in advance we want the jobs to be planned to be visible in the system. |
-| **Planificación fija** | Indicates whether the cycles are fixed or depend on the previous review. |
-| **Ilimitado** | If we enable this option, the trigger runs for the entire life of the asset or, at least, as long as the trigger is active. If we do not enable it, we must specify the number of times we want it to run. Once it has run that number of times, it is not triggered again. |
+    ![](../../docs_assets/images/ulxVCaz8k-G0WKoY91XN7LjEz5i_8rpTaw.png)
 
-!!! example "Días antes de la planificación"
-    If we have a weekly trigger (frequency: weekly, frequency number: 1) and Días antes de planificación = 2, if the next review is on 02/26, the review job for 02/26 is generated starting on 02/24.
+    | Field | Description |
+    |---|---|
+    | **Frecuencia** | Time unit used for counting. Options: Day, Week, Month, Year, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. |
+    | **Número de frecuencia** | Every how many frequency units the trigger runs. |
+    | **Días antes de la planificación** | How many days in advance the planned review job is generated. It defines how long before the due date the jobs to be planned are visible in the system. |
+    | **Planificación fija** | Indicates whether the cycles are fixed or depend on the previous review. |
+    | **Ilimitado** | If enabled, the trigger runs for the entire life of the asset, or as long as it is active. If not, specify how many times it runs; once it reaches that number, it no longer triggers. |
 
-!!! example "Planificación fija"
-    If we have an annual schedule that is usually carried out in February and in a given year, for whatever reason, it ends up being carried out in March, the following year it will be carried out in February if we enable Planificación fija, or in March if we do not.
+    ??? example "Días antes de la planificación"
+        Weekly trigger (frequency: weekly, frequency number: 1) with Días antes de planificación = 2. If the next review is on 02/26, the review job for 02/26 is generated starting on 02/24.
 
-In date triggers, we can also specify the active months of the trigger. All months are enabled by default, but we can clear the months in which, if a review falls in that month, it is generated in the next month that is enabled.
+    ??? example "Planificación fija"
+        An annual review is usually done in February, but one year it ends up being done in March. The following year it will be done in February if you enable Planificación fija, or in March if you do not.
 
-![](../../docs_assets/images/p26SjZp1tr_97ivXQFOSVHo5QS7wm9wumw.png)
+    All months are active by default. Clear the months in which you do not want reviews generated: if a review falls in a cleared month, it is generated in the next enabled month.
 
-**COUNTER trigger type**
+    ![](../../docs_assets/images/p26SjZp1tr_97ivXQFOSVHo5QS7wm9wumw.png)
 
-![](../../docs_assets/images/aaYcjSWu6ybLF0PRmFx4zH3_9tg4h914IA.png)
+=== "Counter"
 
-| Field | Description |
-|---|---|
-| **Tipo de Contador** | The type of meter that controls the trigger. An asset can have several meters of different types. For a trigger to generate preventive review jobs on a specific asset, that asset must have enabled the meter type that matches the meter type of the corresponding trigger. |
-| **Para cada** | Number of cycles that elapse between one review and the next. |
-| **Hasta** | If we leave this field empty, it is generated throughout the asset's entire life cycle. If we want to limit it to reaching a certain number, we specify it here. |
-| **Planificación Fija** | Indicates whether the cycles are fixed or depend on the previous review. Same as we saw for dates, but in this case based on meter cycles. |
-| **Ciclos antes de planificar** | How many cycles before the trigger is met we want the planned review job to be generated automatically. It is similar to the Días antes de planificación field in the Dates section. |
+    ![](../../docs_assets/images/aaYcjSWu6ybLF0PRmFx4zH3_9tg4h914IA.png)
 
-!!! example "Ciclos antes de planificar"
-    If we enter 2,000 cycles in this field and the next review is generated when the asset reaches 30,000 cycles, the review job for the 30,000 cycles is generated for that asset starting at 28,000 cycles.
+    | Field | Description |
+    |---|---|
+    | **Tipo de Contador** | Type of meter that controls the trigger. An asset can have several meters of different types. To generate reviews on an asset, it must have the trigger's meter type enabled. |
+    | **Para cada** | Number of cycles between one review and the next. |
+    | **Hasta** | If left empty, it is generated throughout the asset's entire life cycle. Enter a number to limit it. |
+    | **Planificación Fija** | Indicates whether the cycles are fixed or depend on the previous review. Same as in Dates, but based on meter cycles. |
+    | **Ciclos antes de planificar** | How many cycles before the trigger is met the planned job is generated. Equivalent to Días antes de planificación in Dates. |
 
-!!! warning "Reading required"
-    A reading that exceeds 28,000 cycles must be recorded in the system on the meter of the asset in question.
+    ??? example "Ciclos antes de planificar"
+        With 2,000 cycles in this field and a review due at 30,000 cycles, the review job for the 30,000 cycles is generated starting at 28,000 cycles.
 
-**DUAL trigger type**
+    !!! warning "Reading required"
+        A reading that exceeds 28,000 cycles must be recorded in the system on the meter of the asset in question.
 
-![](../../docs_assets/images/CEX3LMyBQ6BfCnrz_UzvRsHVDYfPYCAWCw.png)
+=== "Dual"
 
-In DUAL triggers, we define the data of a DATE trigger and the data of a COUNTER trigger. During the review calculation, both definitions are evaluated and the review is generated when either one is met, advancing both to the next calculation cycle.
+    ![](../../docs_assets/images/CEX3LMyBQ6BfCnrz_UzvRsHVDYfPYCAWCw.png)
 
-!!! example "Example"
-    In the example, we have a DUAL trigger in which we define that it is met every month or every 500 hours. Suppose it is 08/30/2024, one month has passed since the last review (07/30/2024), and the hour meter reads 300 hours; in this case, it will be triggered by the monthly frequency. In the current intervention planning, we set the current trigger values, both for date (08/30/24) and for meter (500 hours), so the system is ready to generate the new review on 09/30/24 or at 1000 hours, whichever comes first.
+    A DUAL trigger combines the data of a DATE trigger and a COUNTER trigger. The review calculation evaluates both and generates the review when either one is met, advancing both to the next calculation cycle.
 
-**GAUGE trigger type**
+    ??? example "Dual trigger example"
+        A DUAL trigger is met every month or every 500 hours. It is 08/30/2024, one month has passed since the last review (07/30/2024), and the hour meter reads 300 hours: it triggers by the monthly frequency. In the current intervention planning, you set the current values for date (08/30/24) and meter (500 hours). The system is then ready to generate the new review on 09/30/24 or at 1000 hours, whichever comes first.
 
-![](../../docs_assets/images/ua9xhKw-i3N2Vl-FRzbmxLi5Ny4pfzOq1A.png)
+=== "Gauge"
 
-Similar to the counter type but simplified: here we only select the non-cumulative meter type (gauge) and define the valid range.
+    ![](../../docs_assets/images/ua9xhKw-i3N2Vl-FRzbmxLi5Ny4pfzOq1A.png)
 
-- **Tipo de Medidor**: the type of gauge that controls the trigger. An asset can have several gauges of different types. For a trigger to generate preventive review jobs on a specific asset, that asset must have enabled the meter type that matches the meter type of the corresponding trigger.
-- **Valor mínimo válido** | **Valor máximo válido**: we define the range of valid measurements. If a gauge reading outside this range enters the system, the trigger runs.
+    Similar to the counter type but simplified: you select the non-cumulative meter type (gauge) and define the valid range.
 
-**EVENT trigger type**
+    - **Tipo de Medidor**: type of gauge that controls the trigger. An asset can have several gauges of different types. To generate reviews on an asset, it must have the trigger's meter type enabled.
+    - **Valor mínimo válido** | **Valor máximo válido**: range of valid measurements. If a gauge reading outside this range enters the system, the trigger runs.
 
-![](../../docs_assets/images/D1OIb6_ytdOcdxZYz503eRYbRoTbnYBcVg.png)
+=== "Event"
 
-For this type of trigger, we only need to select an event from the list of available events. The event already includes the logic needed to run at the moment the event defines.
+    ![](../../docs_assets/images/D1OIb6_ytdOcdxZYz503eRYbRoTbnYBcVg.png)
 
-## Linked interventions
+    Select an event from the list of available events. The event already includes the logic to run at the moment it defines.
 
-In a maintenance plan intervention, we can specify that, when the work order for that intervention is generated, we want work orders linked to the main order to be launched, usually to perform work before or after the execution of that main order. For example, when we have an ITV (vehicle inspection) intervention, we want to first carry out a work order to perform a PRE-ITV.
+## Create linked interventions
 
-To register these linked interventions, we do so from the Peticiones vinculadas tab of the main intervention specified in the maintenance plan.
+An MP intervention can launch work orders linked to the main order, usually for work before or after it. For example, an ITV (vehicle inspection) intervention may require a prior PRE-ITV work order.
 
-![](../../docs_assets/images/-nxcBHwNu8AEw87kLDoGC7e9RSTE5RCKKg.png)
+### Register a linked intervention
 
-When adding a linked intervention, we specify an intervention belonging to the asset type in question, the number of days of difference from the main work order, and whether those days are before or after the date of the main order. We also specify whether we want to keep them together with the main order; that is, if we change the date of the main order, we want the linked orders to change their date, keeping the same difference in days they previously had.
+1. Open the Peticiones vinculadas tab of the main intervention in the maintenance plan.
 
-![](../../docs_assets/images/qVcYFeg7-Jl6llHwziyqMsB28pZfrqcaqA.png)
+    ![](../../docs_assets/images/-nxcBHwNu8AEw87kLDoGC7e9RSTE5RCKKg.png)
 
-When calculating reviews, the planned job is generated only for the main intervention of the maintenance plan. The work orders of the linked interventions are generated when we generate the work order of the main intervention.
+2. Add the linked intervention and specify:
+    - An intervention belonging to the asset type in question.
+    - The number of days of difference from the main order and whether they fall before or after its date.
+    - Whether to keep them together: if you change the date of the main order, the linked orders change their date, keeping the same difference in days.
 
-Let's look at the process.
+    ![](../../docs_assets/images/qVcYFeg7-Jl6llHwziyqMsB28pZfrqcaqA.png)
 
-When calculating reviews, the planned job is generated (we have configured it not to generate the work order automatically):
+The review calculation generates the planned job only for the main intervention. The WOs of the linked interventions are generated when you generate the WO of the main intervention.
 
-![](../../docs_assets/images/M_NLyK6ovcEeuGZIHCq2aKy7in6EAr_3QQ.png)
+### See the result in the orders
 
-When we generate the work order from the planned job, we see that for the same planned job we now have 2 work orders:
+??? example "Step-by-step process"
+    1. When reviews are calculated, the planned job is generated (in this example, configured not to generate the WO automatically):
 
-![](../../docs_assets/images/Sn85QNN3vbAZLtZDHMUhUkw4ac-pyvX3_w.png)
+        ![](../../docs_assets/images/M_NLyK6ovcEeuGZIHCq2aKy7in6EAr_3QQ.png)
 
-When we open the main order, we see its associated orders and see that they were generated with the difference in days specified in the maintenance plan:
+    2. When you generate the WO from the planned job, the same planned job now has 2 work orders:
 
-![](../../docs_assets/images/0qelhzXJbFvDREhBH21ZtsHgZWasX8X38A.png)
+        ![](../../docs_assets/images/Sn85QNN3vbAZLtZDHMUhUkw4ac-pyvX3_w.png)
 
-From the linked requests, we can see whether the "Mantener juntas" value is enabled or not, which we can change by clicking the icon (in color it is active and in gray it is disabled):
+    3. The main order shows its associated orders, generated with the difference in days specified in the plan:
+
+        ![](../../docs_assets/images/0qelhzXJbFvDREhBH21ZtsHgZWasX8X38A.png)
+
+### Keep orders together
+
+From the linked requests you can see whether "Mantener juntas" is enabled. Click the icon to change it (in color it is active, in gray it is disabled):
 
 ![](../../docs_assets/images/74xJ2YHYYslLpwtm3D0aLFl_aQu2EqeuiQ.png)
 
-If "Mantener juntas" is enabled and we change the date of the main order, the date of the linked order is changed, preserving the difference in days between the two. This only happens when we change the date of the main order; changing the date of the dependent order never changes the date of the main order.
+- With "Mantener juntas" enabled, changing the date of the main order changes the date of the linked order, preserving the difference in days.
+- Changing the date of the dependent order never changes the date of the main order.
 
-If we open the linked order, we see an indication that it is linked to a main order, and we can access it by clicking that line:
+### Identify main and dependent orders
+
+When you open the linked order, it shows that it is linked to a main order. Click that line to open it:
 
 ![](../../docs_assets/images/NFFD-0XmuKtZIuWR2IIZMl86_i4uB0pVmQ.png)
 
-Finally, in the request list we can see whether an order is a main order with dependent orders or a dependent order (a green icon with an up arrow indicates a main order and a yellow icon with a down arrow indicates a dependent order):
+In the request list, a green icon with an up arrow marks a main order with dependent orders, and a yellow icon with a down arrow marks a dependent order:
 
 ![](../../docs_assets/images/Qjsk6hTscoZM0DrCkLWmMPKrMu_YA93Ahw.png)
 
-## Assigning maintenance plans to assets
+## Assign maintenance plans to assets
 
-For an asset to generate its first preventive review, it takes the asset's commissioning date as the initial date, which we can modify on the Asset edit page.
+An asset's first preventive review takes the asset's commissioning date as its initial date. You can modify it on the Asset edit page.
 
-From the Asset record, we can assign one or several maintenance plans to it.
+### Assign a plan from the asset record
 
-![](../../docs_assets/images/ZaruIj57BcobGGD5wEAQNZWbU4bGPI0rYw.png)
+1. Open the Asset record and assign it one or several maintenance plans.
 
-When assigning it, we specify the date from which the maintenance plan becomes active:
+    ![](../../docs_assets/images/ZaruIj57BcobGGD5wEAQNZWbU4bGPI0rYw.png)
 
-![](../../docs_assets/images/oJdFHPbV-4r0ASpgPZyn41IrP8mZp4fTqg.png)
+2. Specify the date from which the plan becomes active:
 
-Optionally, we can set schedules for any intervention included in the maintenance plan:
+    ![](../../docs_assets/images/oJdFHPbV-4r0ASpgPZyn41IrP8mZp4fTqg.png)
 
-![](../../docs_assets/images/XZuiYL6erOxM2h9gEaCguY1Dk8bbJMZ34Q.png)
+3. (Optional) Set schedules for any intervention in the plan:
 
-This means that, when the WOs for those interventions are generated, their start and end times are set based on this schedule setting. In addition, we can specify the resource planning function so that it assigns the resources that meet the function on the date the WO is generated:
+    ![](../../docs_assets/images/XZuiYL6erOxM2h9gEaCguY1Dk8bbJMZ34Q.png)
 
-![](../../docs_assets/images/udy4BS9oWIT2yzlpb3ZT4fveQHrGrLTa6w.png)
+    When the WOs for those interventions are generated, their start and end times are set based on these schedules.
 
-Finally, we can bulk-assign maintenance plans to assets from the asset list by selecting the assets to assign and running the `Asignar Plan de Mantenimiento` process:
+4. (Optional) Specify the resource planning function. Resources that meet the function on the date the WO is generated are assigned:
 
-![](../../docs_assets/images/H1xOmrKDcdjc7FknHoIB6waIRQpMgQKx0Q.png)
+    ![](../../docs_assets/images/udy4BS9oWIT2yzlpb3ZT4fveQHrGrLTa6w.png)
+
+### Assign plans in bulk
+
+1. In the asset list, select the assets to assign the plan to.
+2. Run the `Asignar Plan de Mantenimiento` process.
+
+    ![](../../docs_assets/images/H1xOmrKDcdjc7FknHoIB6waIRQpMgQKx0Q.png)

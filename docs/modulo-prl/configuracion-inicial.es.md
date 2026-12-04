@@ -1,14 +1,16 @@
 # Configuración inicial PRL
 
-## Activación de parámetros
+Esta página explica cómo preparar Bruno para gestionar la documentación de PRL. Síguela una vez, antes de crear o enviar documentos.
 
-Para activar la funcionalidad de gestión de documentación PRL hay que activar el parámetro `PRL_Activate` en `Configuración > Parámetros`.
+## Activar los parámetros
 
-![](../../docs_assets/images/U2uC4C59hijS7wBOLwO5327eNTpvbL6QNg.png)
+1. Ve a `Configuración > Parámetros` y activa el parámetro `PRL_Activate`.
 
-Además, hay que asignar una configuración de email para que la aplicación pueda enviar a los solicitantes los emails de documentación del módulo de PRL:
+    ![](../../docs_assets/images/U2uC4C59hijS7wBOLwO5327eNTpvbL6QNg.png)
 
-![](../../docs_assets/images/FwtFeXH1dOxtqq4gmZD-lVW7whBfSlFpew.png)
+2. Asigna una configuración de email para que la aplicación pueda enviar a los solicitantes los emails de documentación del módulo de PRL.
+
+    ![](../../docs_assets/images/FwtFeXH1dOxtqq4gmZD-lVW7whBfSlFpew.png)
 
 El administrador puede crear la cuenta de correo desde la configuración de desarrollo:
 
@@ -16,13 +18,13 @@ El administrador puede crear la cuenta de correo desde la configuración de desa
 
 ![](../../docs_assets/images/Cz8k-j4rNsAJr4z8ceQWf3tuJc7D1JQs4w.png)
 
-Por otra parte, como en cualquier aplicación Flexygo, para configurar la cuenta de correo que la aplicación usa para enviar los avisos internos, ya sean del módulo de documentación o de cualquier otra funcionalidad de Bruno GMAO, hay que definir la cuenta de correo en el `webconfig`:
+Como en cualquier aplicación Flexygo, la cuenta de correo que usa la aplicación para los avisos internos se define en el `webconfig`. Esto aplica tanto al módulo de documentación como a cualquier otra funcionalidad de Bruno GMAO:
 
 ![](../../docs_assets/images/hyds_LXbipjsreGZ33Uu_IG1unsJDDwnXQ.png)
 
-## Alta de tipos de documento
+## Dar de alta los tipos de documento
 
-Hay que definir cada tipo de documento que pueda requerir un solicitante. En el tipo de documento se define cómo se comportan los documentos asignados a ese tipo:
+Define cada tipo de documento que pueda requerir un solicitante. El tipo establece cómo se comportan los documentos asignados a él.
 
 ![](../../docs_assets/images/t1ew39xP3m5PI5IKECwxDZ_e1lvy4plclg.png)
 
@@ -38,7 +40,7 @@ Hay que definir cada tipo de documento que pueda requerir un solicitante. En el 
 | **Enlace a empresas** | Indica que el documento se enlaza únicamente a empresas. |
 | **Objeto múltiple** | Indica que el documento se puede enlazar a varias instancias del objeto al que tiene habilitado el enlace. Por ejemplo, si está enlazado a empleados, un mismo documento se puede vincular a varios empleados. |
 
-Si se activa `Vencimiento`, aparecen estos campos:
+Si activas `Vencimiento`, aparecen estos campos:
 
 | Campo | Descripción |
 |---|---|
@@ -48,60 +50,69 @@ Si se activa `Vencimiento`, aparecen estos campos:
 
 Los tipos de documento se pueden crear manualmente o mediante una importación de Excel, disponible en el área de administrador en el menú `Importar`.
 
-Desde el nodo del menú principal se accede a la lista de tipos de documento PRL:
+Desde el nodo del menú principal accedes a la lista de tipos de documento PRL:
 
 ![](../../docs_assets/images/vPby4ClvlrNHUIjFT5nbt1UwRE8EbxTLWQ.png)
 
-## Activación de empresas internas (emisor de documentación)
+## Activar empresas internas (emisor de documentación)
 
-Hay que indicar sobre qué empresas dependientes de organizaciones internas se quiere distribuir documentación.
+Indica sobre qué empresas dependientes de organizaciones internas quieres distribuir documentación.
 
-Para ello se selecciona una organización interna, se selecciona la compañía que se quiere activar, se abre su ficha y se marca la opción `PRL`.
+1. Selecciona una organización interna.
+2. Selecciona la compañía que quieres activar y abre su ficha.
+3. Marca la opción `PRL`.
 
-![](../../docs_assets/images/2DYmNDjbt_olfh0BODcWHbKD7-G2xYWo2Q.png)
+    ![](../../docs_assets/images/2DYmNDjbt_olfh0BODcWHbKD7-G2xYWo2Q.png)
 
-En el botón `Acciones` hay un proceso `Generar documentación faltante`, que genera todos los documentos de la empresa que estén sin generar, de aquellos tipos de documento vinculados a empresas. En la parte inferior se muestra la lista de documentos generados:
+4. En el botón `Acciones`, ejecuta el proceso `Generar documentación faltante`. Genera todos los documentos de la empresa que falten, de los tipos de documento vinculados a empresas.
+
+En la parte inferior se muestra la lista de documentos generados:
 
 ![](../../docs_assets/images/YK9_Q4sWaa6nU5lUoIhBKMdPlCATJ2bX1A.png)
 
-## Activación de empleados (emisor de documentación)
+## Activar empleados (emisor de documentación)
 
-Del mismo modo que con las empresas, hay que indicar sobre qué empleados se quiere emitir documentación para los solicitantes.
+Igual que con las empresas, indica sobre qué empleados quieres emitir documentación para los solicitantes.
 
 ![](../../docs_assets/images/1w6F4XJLGM4dNGAcHsPRkuLlzUJroy9Fsw.png)
 
-Se accede al empleado en cuestión, se activa la opción `PRL` y se generan los documentos con el proceso `Generar documentación faltante` del botón `Acciones`.
+1. Abre el empleado.
+2. Activa la opción `PRL`.
+3. Ejecuta el proceso `Generar documentación faltante` desde el botón `Acciones`.
 
-## Activación de centros de trabajo externos (receptores de documentación)
+## Activar centros de trabajo externos (receptores de documentación)
 
-Los solicitantes o receptores de documentación son los centros de trabajo vinculados a las organizaciones externas. Al acceder a un centro de trabajo externo hay que activar la opción `PRL`.
+Los solicitantes o receptores de documentación son los centros de trabajo vinculados a las organizaciones externas.
 
-![](../../docs_assets/images/f9DplGU5svzZZq8zZyQoJ2xnkbMvmsggGw.png)
+1. Abre el centro de trabajo externo.
+2. Activa la opción `PRL`.
 
-Una vez activada, aparece una opción para indicar el método de transferencia de documentación con el que trabaja ese centro de trabajo:
+    ![](../../docs_assets/images/f9DplGU5svzZZq8zZyQoJ2xnkbMvmsggGw.png)
 
-![](../../docs_assets/images/shg4v5Ajc4GyFalclLsINkQrPwMpJjmr8g.png)
+3. Indica el método de transferencia de documentación con el que trabaja ese centro. La opción aparece al activar `PRL`.
 
-Hay dos opciones disponibles, que difieren en la información a introducir.
+    ![](../../docs_assets/images/shg4v5Ajc4GyFalclLsINkQrPwMpJjmr8g.png)
 
-### Tipo de transferencia Email
+Los dos métodos difieren en la información que hay que introducir.
 
-Solo se pide el email de destino al que se debe enviar la documentación.
+=== "Email"
 
-![](../../docs_assets/images/wbYmut4eOhrQg4t2fzH8gvTJ66ZvE5uvqw.png)
+    Solo se pide el email de destino al que se debe enviar la documentación.
 
-### Tipo de transferencia Plataforma
+    ![](../../docs_assets/images/wbYmut4eOhrQg4t2fzH8gvTJ66ZvE5uvqw.png)
 
-![](../../docs_assets/images/YgNojYjdhO7RDek6_wWbQCGfl64QQHuhYQ.png)
+=== "Plataforma"
 
-- Se selecciona una plataforma de las dadas de alta, o se puede dar de alta en ese mismo momento desde la opción `+`.
-- Como recordatorio, si se considera conveniente, se indican el usuario y la contraseña para acceder a la plataforma.
-- Si se quiere fijar una recurrencia para que la aplicación avise de que hay que renovar documentación en la plataforma, se indican la frecuencia y las fechas de última y siguiente revisión.
+    ![](../../docs_assets/images/YgNojYjdhO7RDek6_wWbQCGfl64QQHuhYQ.png)
 
-### Habilitar emisores de documentación por centro de trabajo
+    - **Plataforma**: selecciona una de las dadas de alta, o crea una en ese momento con la opción `+`.
+    - **Usuario y contraseña**: opcionales, como recordatorio de acceso a la plataforma.
+    - **Recurrencia**: si quieres que la aplicación avise de que hay que renovar documentación en la plataforma, indica la frecuencia y las fechas de última y siguiente revisión.
 
-A cada centro de trabajo externo que solicita documentación hay que indicarle sobre qué emisores se le puede emitir documentación; en nuestro caso, sobre qué empresas y empleados propios. Esto se hace desde la ficha del centro de trabajo, en los módulos correspondientes:
+## Habilitar emisores de documentación por centro de trabajo
+
+A cada centro de trabajo externo que solicita documentación hay que indicarle sobre qué emisores se le puede emitir documentación; en nuestro caso, sobre qué empresas y empleados propios. Se hace desde la ficha del centro de trabajo, en los módulos correspondientes:
 
 ![](../../docs_assets/images/pGu6t_-1paANb6f4WBwqnIVYykPeuR78bQ.png)
 
-De esta forma, al calcular la documentación faltante solo se hace sobre la compañía que le presta servicios y sobre los empleados de nuestra compañía que acceden a sus instalaciones, y no sobre el resto de empleados.
+Así, al calcular la documentación faltante solo se tienen en cuenta la compañía que le presta servicios y los empleados de nuestra compañía que acceden a sus instalaciones, y no el resto de empleados.

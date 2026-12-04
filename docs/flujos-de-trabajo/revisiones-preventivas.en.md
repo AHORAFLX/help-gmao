@@ -1,115 +1,112 @@
 # Preventive reviews
 
-## What is review calculation
+Review calculation (RC) generates the work orders for the preventive maintenance plans of assets. Use this page to run the calculation and to understand when and why each review is generated. Plans are defined in [Maintenance plans](planes-de-mantenimiento.md).
 
-In an asset maintenance management system, the purpose of review calculation (RC) is to generate the work orders needed to carry out the preventive maintenance plans established for an organization's assets. This process focuses on scheduling and coordinating maintenance activities before problems occur, with the goal of maximizing the reliability, availability, and performance of assets.
-
-For more information on defining maintenance plans, see [Maintenance plans](planes-de-mantenimiento.md).
-
-!!! note "Note"
-    We use the term Review to refer to the Planned Job of a given intervention of a maintenance plan assigned to an Asset.
+!!! note "What a Review is"
+    A Review is the Planned Job of an intervention of a maintenance plan assigned to an Asset.
 
 !!! warning "Prerequisite"
-    For the preventive reviews of assets to be calculated, the assets must be in Active status. The process does not handle assets in Blocked or Decommissioned status.
+    Only reviews of assets in Active status are calculated. The process does not handle assets in Blocked or Decommissioned status.
 
-## Manual execution
+## Run the calculation manually
 
-To run the review calculation manually, you can do so from the processes available in the asset planner:
+Launch the calculation from the processes available in the asset planner:
 
 ![](../../docs_assets/images/39rKKzU9nvjLQVf1fJyIM9Xgz5HyqTELEg.png)
 
-- **Calcular por fecha**: asks you to specify a *calculation date* and runs the calculation based on that date.
-- **Calcular al Periodo**: asks you to specify a start date and an end date. In this case, it runs the calculation for each of the dates within the period, one after another in ascending order.
+| Process | What it asks for | What it does |
+|---|---|---|
+| **Calcular por fecha** | A *calculation date*. | Runs the calculation with that date. |
+| **Calcular al Periodo** | A start date and an end date. | Runs the calculation for each date in the period, one after another in ascending order. |
 
-## Related parameters
+## Exclude days of the week
 
-You can configure whether to exclude days of the week so that, if the planning date of the reviews falls on those days, the next enabled day is used.
+You can exclude days of the week. If the planning date of a review falls on an excluded day, the next enabled day is used.
 
-!!! example "Example"
-    In the example, we exclude Saturday and Sunday:
-
+??? example "Example: exclude Saturday and Sunday"
     ![](../../docs_assets/images/lCVpCwNyTtL4oru74hwBNt9C-T-3-0mTUw.png)
+
+## Calculation date
+
+The calculation date is the date you specify when running the process. It is the date from which each asset's next review is obtained, so jobs are never planned in the past.
+
+- **Usual use**: calculate as of the current date, on a regular basis.
+- **Overdue reviews**: if you have not calculated for some time, pending reviews are generated as of the calculation date, not in the past.
+- **Triggers**: the calculation date decides when the trigger of each maintenance plan intervention is activated. Once activated, reviews are generated on the dates set by the plan configuration.
+
+### Example with weekly frequency
+
+In the diagram, today is the current date and the calculation runs with a calculation date of the following day. The process goes through the maintenance plans and checks whether that date activates any trigger.
+
+![](../../docs_assets/images/E6jl5gnS6ctafj0tPbRicUV84c1zcSZqgw.png)
+
+For the review in the diagram, the logic is:
+
+1. The frequency is weekly and the previous review (WO2) was carried out last Friday.
+2. The next review, WO3, falls on the Friday after WO2.
+3. The system must decide whether to generate WO3 now or wait.
+4. The *days before planning* in the trigger is 2. WO3 is generated when the calculation date is at least 2 days before its date.
+5. When the calculation date reaches or passes the Wednesday before the expected Friday, WO3 is generated.
 
 ## DATE review calculation
 
-The date-type calculation to generate Review X is based on locating the last date of that intervention and applying the defined frequency to it to obtain the date of the next planned job or next review.
+The date-type calculation takes the last date of the intervention and applies the defined frequency to it. The result is the date of the next planned job or review.
 
 ![](../../docs_assets/images/qIeO5lZa_Brr-Aj0T5jy6wPO6fEIOJCIrw.png)
 
 !!! warning "Commissioning date"
-    When there is no review record yet for an intervention, the calculation takes the asset's commissioning date as the initial date. Therefore, if we do not fill in this field, the review calculations for that asset will never start.
-
-## Calculation date
-
-The calculation date is the date you specify when running the review calculation process.
-
-The calculation date should be understood as the date from which we want to obtain the date of the asset's next review. This prevents jobs from being planned in the past. Therefore, its usual use is to run the calculation as of the current date and on a regular basis. If reviews have not been calculated for some time and some are pending generation, when they are calculated they are generated as of the calculation date and not in the past.
-
-The calculation date also establishes when the triggers of each maintenance plan intervention must be activated and, based on that activation, generate reviews on the corresponding dates according to the maintenance plan configuration.
-
-To clarify this concept, see the following diagram:
-
-![](../../docs_assets/images/E6jl5gnS6ctafj0tPbRicUV84c1zcSZqgw.png)
-
-In this case, it is the current date and we run the review calculation process with a calculation date of the following day.
-
-Based on that calculation date, we go through the maintenance plans to see whether that calculation date activates any trigger. We reach the review shown in the diagram and follow this logic:
-
-1. We see that it has a weekly frequency and that the previous review was carried out last Friday (WO2).
-2. Therefore, the next review, WO3, falls on the Friday after WO2.
-3. Now we check whether we need to generate WO3 now or wait.
-4. The *days before planning* in the trigger is 2. That means we want to generate WO3 whenever the calculation date is at least 2 days before the date of WO3.
-5. Therefore, when the calculation date reaches or passes the Wednesday before the Friday (the expected date of WO3), WO3 is generated in the system.
+    If an intervention has no reviews recorded yet, the calculation starts from the asset's commissioning date. If you do not fill in this field, review calculations for that asset will never start.
 
 ## COUNTER review calculation
 
-The counter-type calculation to generate Review X is based on the readings recorded on the asset's meters and the average usage defined on each meter.
+The counter-type calculation uses the readings recorded on the asset's meters and the average usage defined on each one.
 
-From the Asset edit page, you can see the different meters assigned to the asset.
+### Meter data
+
+The assigned meters are shown on the Asset edit page.
 
 ![](../../docs_assets/images/9KWDe5Czfpypc71P2LvHCDxkNYC7Kp_g3A.png)
 
-Here we see:
-
 | Field | Description |
 |---|---|
-| **Contador** | The meter type. Depending on the meter type, we know whether or not it is a cumulative meter. |
+| **Contador** | The meter type. The type tells you whether or not it is a cumulative meter. |
 | **Valor** | Cycles recorded in the last reading taken from the asset's meter. |
 | **Fecha** | Date on which the last reading of the asset's meter was recorded. |
-| **Valor de Partida** | Meter value from which we start taking the meter into account for review calculation. For example, if we define a review trigger every 10,000 km and we buy a vehicle with 50,000 km, the starting value is 50,000, since the reviews from 0 to 50,000 km no longer need to be generated. |
-| **Promedio Diario Estimado (Uso)** | Number of hours configured as the estimated daily cycles of the meter. This value is important in the counter-type review calculation because, if it is 0, the calculation always works from the Value recorded on the meter. If we enter a Usage > 0, the process calculates what value the meter will have on the calculation date using the following formula (see below). |
+| **Valor de Partida** | Meter value from which the meter is taken into account for review calculation. For example, if you define a review trigger every 10,000 km and buy a vehicle with 50,000 km, the starting value is 50,000, since the reviews from 0 to 50,000 km do not need to be generated. |
+| **Promedio Diario Estimado (Uso)** | Number of hours configured as the estimated daily cycles of the meter. If it is 0, the calculation always works from the Value recorded on the meter. If it is greater than 0, the process estimates the meter value on the calculation date using the formula below. |
 
 Value (Estimated) = Value + ((Difference in days between Date and Calculation Date) x Average Usage)
 
-!!! example "Example"
-    Asset with a kilometer meter, 500 km of estimated daily usage, and a last meter reading recorded of 47,000 km on Feb 1. The asset has the following maintenance plan:
+### Calculation example
 
-    ![](../../docs_assets/images/X_Smkc-2NKs9_3XVVMGiqjvQEyekcK5ZRA.png)
+Asset with a kilometer meter, 500 km of estimated daily usage, and a last reading of 47,000 km on Feb 1. Its maintenance plan is the following:
 
-The following diagram shows the calculation logic:
+![](../../docs_assets/images/X_Smkc-2NKs9_3XVVMGiqjvQEyekcK5ZRA.png)
+
+The diagram shows the calculation logic:
 
 ![](../../docs_assets/images/gnKh_KiLCrS6iQKXeY_mfSQArQbyK9fEpQ.png)
 
-1. To launch review generation, the review trigger must always be activated, and to determine this we check that the last reading is within the activation range or exceeds it.
-2. If so, we then calculate on which day we need to plan the review. To do this, if we have average daily usage, we project it from the date of the last reading to see when it reaches the kilometers specified in the MP intervention (in our case, 50,000). If there is no estimated daily usage, there is no prior activation range and the system waits until there is a reading of 50,000 or more.
-3. With that projected date, we check whether it is later than the calculation date; if so, we generate the review on that date. If it is earlier than the calculation date, we generate the review on the day after the calculation date, fulfilling the premise of planning in the future and planning from the calculation date. As follows:
+1. To generate a review, its trigger must be activated. To check this, the system verifies that the last reading is within the activation range or exceeds it.
+2. If it is activated, the system calculates the planning day:
+    - **With average daily usage**: it projects from the date of the last reading until the kilometers of the MP intervention are reached (here, 50,000).
+    - **Without estimated daily usage**: there is no prior activation range and the system waits for a reading of 50,000 or more.
+3. The projected date is compared with the calculation date:
+    - **Later than the calculation date**: the review is generated on the projected date.
+    - **Earlier than the calculation date**: the review is generated on the day after the calculation date, so planning is always in the future.
 
 ![](../../docs_assets/images/AaSqNZI4hz25BOeBOLd27SUBvY7O7djEPA.png)
 
 ## GAUGE review calculation
 
-In this case, the calculation process takes no action.
+The calculation process takes no action for this type.
 
-GAUGE reviews are run based on out-of-range readings entered on the assets' non-cumulative meters.
-
-When a reading is recorded on the meter, if it is an out-of-range reading and there is a trigger in the asset's interventions that monitors this event, the corresponding review is generated.
+GAUGE reviews are generated when out-of-range readings are entered on the assets' non-cumulative meters. If the reading is out of range and an intervention of the asset has a trigger that monitors this event, the corresponding review is generated.
 
 ## EVENTS review calculation
 
-The system has an Events register that we must complete for any Event we add to the system.
+The system has an Events register that must be completed for any Event you add.
 
-During the calculation process, the Maintenance Plan Events register is traversed and the system checks whether there are triggers linked to those events in the interventions of the corresponding assets.
+In each run, the process goes through the Maintenance Plan Events register and checks whether the interventions of the corresponding assets have triggers linked to those events. If so, it generates the corresponding reviews.
 
-In that case, the reviews corresponding to the events are generated.
-
-In each review calculation run, all events are marked as handled, whether or not they generated reviews.
+All events are marked as handled in each run, whether or not they generated reviews.

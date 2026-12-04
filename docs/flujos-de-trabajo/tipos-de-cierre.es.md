@@ -1,71 +1,63 @@
 # Tipos de cierre
 
-Este documento te guiará en el uso de la funcionalidad para aplicar tipos de cierre a las órdenes de trabajo.
+Los tipos de cierre permiten cerrar una orden de trabajo y lanzar acciones automáticas. Los necesitas cuando un cierre debe cambiar el estado de los activos, crear una orden de seguimiento o marcar el trabajo como facturable.
 
-## Introducción a la gestión de cierres
+## Qué hace un tipo de cierre
 
-Cerrar una solicitud de mantenimiento va más allá de marcarla como terminada. Puedes elegir entre diferentes tipos de cierre que activan acciones automáticas, como:
+Cerrar una solicitud de mantenimiento va más allá de marcarla como terminada. Según el tipo de cierre, se puede:
 
 - Actualizar el estado de Activos.
 - Crear nuevas solicitudes para seguimiento.
 - Marcar la tarea como facturable.
 
-Beneficios clave:
+Así se automatizan tareas para evitar errores, se garantiza que solo se cierre si se cumplen los requisitos y se facilita el seguimiento de trabajos pendientes.
 
-- Automatiza tareas para evitar errores.
-- Garantiza cierres solo si cumplen requisitos.
-- Facilita el seguimiento de trabajos pendientes.
+## Crear un tipo de cierre
 
-## Alta de tipos de cierre
+1. En el apartado de configuración, abre el menú `Tipos de cierre de Peticiones`.
 
-En el apartado de configuración vamos al menú `Tipos de cierre de Peticiones`.
+    ![](../../docs_assets/images/C_v0Qi_p1VFBoxRr2nJL_i2cQZzYI1cZsw.png)
 
-![](../../docs_assets/images/C_v0Qi_p1VFBoxRr2nJL_i2cQZzYI1cZsw.png)
+2. Pulsa Nuevo y rellena los campos necesarios:
 
-Para dar de alta damos a Nuevo y rellenamos los campos necesarios:
-
-![](../../docs_assets/images/HHeC-T3SUJGtDgEPVaFhzHToNa5H28g15g.png)
+    ![](../../docs_assets/images/HHeC-T3SUJGtDgEPVaFhzHToNa5H28g15g.png)
 
 | Campo | Descripción |
 |---|---|
 | **Código**, **Descripción** y **Color** | Identifican el tipo de cierre. |
-| **Estado de la OT en la que se activa el tipo de cierre** | La OT debe estar en ese estado para que se pueda aplicar este tipo de cierre. |
-| **Requerir Seguimiento** | Al marcarlo se visualiza el combo de Tipo de Solicitud Seguimiento. Cuando se aplique este tipo de cierre se creará una OT vinculada a la orden que estamos cerrando, y el tipo de OT será el indicado en este combo. |
-| **Establecer Situación del Activo en** | Si indicamos aquí una situación de activo, al aplicar el tipo de cierre se pondrán los activos vinculados a esa orden en la situación seleccionada. |
+| **Estado de la OT en la que se activa el tipo de cierre** | La OT debe estar en ese estado para poder aplicar este tipo de cierre. |
+| **Requerir Seguimiento** | Al marcarlo se muestra el combo Tipo de Solicitud Seguimiento. Al aplicar el cierre se crea una OT vinculada a la orden que se cierra, del tipo indicado en el combo. |
+| **Establecer Situación del Activo en** | Al aplicar el cierre, los activos vinculados a la orden pasan a la situación seleccionada. |
 | **Bloquear Activo** o **Dar de Baja Activo** | Cambia el estado de los activos vinculados a la orden a Bloqueado o Baja respectivamente. |
 
 ## Asignar tipos de cierre a tipos de solicitud
 
-En los tipos de solicitud debemos asignar qué tipos de cierre se pueden aplicar a ese tipo de solicitud o orden de trabajo.
+En cada tipo de solicitud, indica qué tipos de cierre se pueden aplicar a ese tipo de solicitud o de orden de trabajo.
 
 ![](../../docs_assets/images/DmzueRlHAJM7ayYii0DMm0yhY6-ShU43Gg.png)
 
-## Cómo aplicar un tipo de cierre a una solicitud
+## Aplicar un tipo de cierre a una orden
 
 !!! warning "Requisito previo"
     La OT debe ser de un tipo que tenga tipos de cierre vinculados y estar en un estado en el que se puedan aplicar (según el campo Estado de la OT en la que se activa el tipo de cierre).
 
-Pasos para aplicar un tipo de cierre a una OT:
+1. En el menú de procesos de la OT aparece una opción para aplicar el cierre:
 
-Se habilitará una opción en el menú en los procesos de la OT:
+    ![](../../docs_assets/images/rneC-NOfNHjVjsD88cQL3yMGW4f2FQAW9w.png)
 
-![](../../docs_assets/images/rneC-NOfNHjVjsD88cQL3yMGW4f2FQAW9w.png)
+2. Se abre un modal. Selecciona el tipo de cierre y, si quieres, añade comentarios:
 
-Se nos abrirá un modal para seleccionar el tipo de cierre y unos comentarios opcionales:
+    ![](../../docs_assets/images/fx3_i9V8jgGwR8ZTyM7WhP0R4_mK2B2Kyg.png)
 
-![](../../docs_assets/images/fx3_i9V8jgGwR8ZTyM7WhP0R4_mK2B2Kyg.png)
+3. Comprueba el resultado: se muestra el tipo de cierre aplicado a la orden (1) y, si está configurado para generar seguimiento, la nueva orden vinculada (2):
 
-Visualizaremos el tipo de cierre que se ha aplicado a la orden (1) y, si el tipo de cierre está configurado para generar una orden de seguimiento, la nueva orden vinculada (2):
+    ![](../../docs_assets/images/bhb2XImYpavGs_-LLhHhlyRgkwt6Vi50mw.png)
 
-![](../../docs_assets/images/bhb2XImYpavGs_-LLhHhlyRgkwt6Vi50mw.png)
-
-## A tener en cuenta
-
-Al aplicar un tipo de cierre debes considerar los siguientes aspectos:
+## Qué tener en cuenta
 
 - **Impacto en los activos**: el cierre puede modificar la situación y el estado de los activos vinculados a la orden.
-- **Generación de nuevas órdenes**: dependiendo de la configuración, el cierre puede crear automáticamente órdenes de seguimiento relacionadas con la orden original.
-- **Aplicación múltiple de cierres**: aunque no es lo habitual, es posible aplicar más de un tipo de cierre a la misma orden. Cada cierre adicional puede producir cambios acumulativos sobre los activos y generar nuevas órdenes vinculadas.
+- **Generación de nuevas órdenes**: según la configuración, el cierre puede crear automáticamente órdenes de seguimiento relacionadas con la orden original.
+- **Aplicación múltiple de cierres**: no es lo habitual, pero puedes aplicar más de un tipo de cierre a la misma orden. Cada cierre adicional puede producir cambios acumulativos sobre los activos y generar nuevas órdenes vinculadas.
 
 !!! warning "Acción irreversible"
-    La aplicación de un tipo de cierre no se puede deshacer. En caso de error, será necesario gestionar manualmente los activos para devolverlos a su estado o situación correctos.
+    La aplicación de un tipo de cierre no se puede deshacer. En caso de error, tendrás que gestionar manualmente los activos para devolverlos a su estado o situación correctos.

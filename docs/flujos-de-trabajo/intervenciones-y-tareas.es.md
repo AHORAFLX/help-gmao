@@ -1,30 +1,33 @@
 # Intervenciones y Tareas
 
-## Intervención
+Las intervenciones definen qué trabajo se hace sobre un activo y las tareas detallan qué debe hacer el técnico en cada orden de trabajo. Consulta esta página para decidir cómo definirlas y dónde asignarlas.
 
-Las intervenciones, para ser usadas, se deben incluir dentro de planes de mantenimiento.
+## Intervenciones
 
-Las intervenciones se definen vinculadas a un tipo de activo. Podemos marcar las intervenciones como intervenciones de catálogo, esto determina las intervenciones que podrán seleccionarse en los planes de mantenimiento del tipo de artículo vinculado a la intervención.
+Una intervención solo se puede usar si está incluida en un plan de mantenimiento. Se define vinculada a un tipo de activo.
 
-Básicamente las intervenciones de catálogo serán las que queremos reutilizar en varios planes de mantenimiento o que puedan ser seleccionadas a la hora de planificar un trabajo. Las intervenciones fuera de catálogo son aquellas que creamos para un plan de mantenimiento determinado y no queremos que se nos muestren para seleccionarlas fuera del ámbito de ese plan de mantenimiento.
+- **Intervención de catálogo**: se puede reutilizar en varios planes de mantenimiento o seleccionar al planificar un trabajo. Solo se ofrece en los planes de mantenimiento del tipo de activo vinculado.
+- **Intervención fuera de catálogo**: se crea para un plan de mantenimiento concreto y no se muestra para seleccionarla fuera de ese plan.
+- **Tareas y disparadores**: se vinculan a la intervención al asignarla a un plan de mantenimiento.
+- **Trabajos planificados manuales**: al crearlos sobre un activo, puedes elegir una de las intervenciones vinculadas a los planes de mantenimiento del activo.
 
-A las intervenciones se les puede vincular una serie de tareas y disparadores cuando las vinculamos a un plan de mantenimiento.
+### Añadir intervenciones a un plan
 
-Al crear trabajos planificados de forma manual sobre un activo podemos seleccionar una intervención de las vinculadas a los planes de mantenimiento del activo.
+Al dar de alta las intervenciones desde un plan de mantenimiento tienes 3 opciones:
 
-Cuando desde un plan de mantenimiento damos de alta las intervenciones que van a conformar el plan, tenemos 3 opciones:
-
-- **Nueva**: nos abrirá el formulario de alta de intervención. Se nos dará la posibilidad de crear la intervención como intervención de catálogo o no.
-- **Catálogo**: nos mostrará la lista de intervenciones de catálogo vinculadas al tipo de activo del plan de mantenimiento, pudiendo seleccionar una o varias. Esto vinculará estas intervenciones de catálogo al plan de mantenimiento.
-- **Importar/Clonar**: seleccionaremos una o varias intervenciones del catálogo y se *realizará una copia* de ellas marcándolas como no catálogo y asignando estas intervenciones al plan de mantenimiento.
+| Opción | Qué hace |
+|---|---|
+| **Nueva** | Abre el formulario de alta de intervención. Puedes crearla como intervención de catálogo o no. |
+| **Catálogo** | Muestra las intervenciones de catálogo vinculadas al tipo de activo del plan. Selecciona una o varias para vincularlas al plan. |
+| **Importar/Clonar** | Selecciona una o varias intervenciones del catálogo. Se *realiza una copia* marcada como no catálogo y se asigna al plan. |
 
 ## Tareas
 
-Las tareas reflejan las distintas operaciones o trabajos que se deben realizar por parte de los técnicos durante la ejecución de una orden de trabajo.
+Las tareas son las operaciones que los técnicos deben realizar al ejecutar una orden de trabajo. Puedes vincular a cada tarea los objetos de las secciones siguientes.
 
-Cuando definimos una tarea podemos vincularle los siguientes objetos:
+### Entradas (inputs)
 
-**Entradas (inputs)**: son las posibles solicitudes de información que queremos que nos reporten los técnicos a la hora de realizar la tarea. Contamos con los siguientes tipos:
+Son las solicitudes de información que el técnico debe reportar al realizar la tarea.
 
 | Tipo | Descripción |
 |---|---|
@@ -34,45 +37,51 @@ Cuando definimos una tarea podemos vincularle los siguientes objetos:
 | **Foto** | Se solicitará realizar una foto con el dispositivo. |
 | **Rango de Valores** | Se solicitará una valoración de 1 a 5. |
 
-**Materiales/Componentes**: indicaremos la lista de materiales que por defecto se utilizan en la tarea. Esto es a efectos de poder tener una previsión de las necesidades de materiales.
+### Materiales y componentes
 
-También podemos relacionar la tarea con otros objetos para automatizar o simplemente vincularlas a esos objetos:
+Indica la lista de materiales que se utilizan por defecto en la tarea, para poder prever las necesidades de materiales.
 
-- **Áreas**: si asignamos la tarea a una o varias áreas, siempre que se genere una Orden de trabajo sobre esa área, se le incluirá esta tarea de forma automática.
-- **Tipos de Activo**: es la forma de indicar que esta tarea se utiliza en Órdenes de trabajo que contengan activos de este tipo de activo. De esta forma, cuando desde la orden de trabajo abrimos el catálogo de tareas disponibles para asignar tareas a la orden, solo visualizaremos las tareas de catálogo vinculadas a los tipos de activo de dicha orden.
-    - **Opción de Establecer Tarea**: si marcamos esta opción, estamos indicando que queremos asignar esta tarea siempre que realicemos una petición sobre un activo de este tipo.
-- **Funciones**: aquí podemos indicar las funciones que queremos que se planifiquen en las peticiones que reciban estas tareas, siempre y cuando entren dentro de la priorización de asignación de funciones de recursos (ver [¿Cómo se prioriza la asignación automática de recursos en una petición?](#como-se-prioriza-la-asignacion-automatica-de-recursos-en-una-peticion)).
+### Otros objetos vinculables
 
-Las tareas podemos incluirlas dentro del catálogo de tareas de la aplicación, esto hará que puedan ser reutilizadas a la hora de diseñar intervenciones de plan de mantenimiento o a la hora de insertarlas en una orden de trabajo.
+Puedes relacionar la tarea con otros objetos para automatizar o simplemente vincularla:
+
+- **Áreas**: si asignas la tarea a una o varias áreas, se incluye automáticamente en toda orden de trabajo que se genere sobre esa área.
+- **Tipos de Activo**: indica que la tarea se usa en órdenes de trabajo con activos de ese tipo. Al abrir el catálogo de tareas desde una orden, solo verás las tareas de catálogo vinculadas a los tipos de activo de esa orden.
+    - **Establecer Tarea**: si lo marcas, la tarea se asigna siempre que se realice una petición sobre un activo de este tipo.
+- **Funciones**: funciones que se planifican en las peticiones que reciban estas tareas, siempre que entren en la priorización de asignación de funciones de recursos (ver [¿Cómo se prioriza la asignación automática de recursos en una petición?](#como-se-prioriza-la-asignacion-automatica-de-recursos-en-una-peticion)).
+
+Si incluyes las tareas en el catálogo de tareas, podrás reutilizarlas al diseñar intervenciones de plan de mantenimiento o al insertarlas en una orden de trabajo.
 
 ### ¿Dónde se asignan las tareas?
 
-1. **Desde una intervención**: a la hora de definir las intervenciones de los planes de mantenimiento o de los trabajos planificados, podemos incluir tareas a realizar en esa intervención.
-2. **Desde una petición**: como hemos visto, existen formas de automatizar la asignación de tareas a la hora de crear una petición. También tenemos la opción de ir al módulo de tareas de la petición y manualmente seleccionar tareas pertenecientes al catálogo de tareas vinculadas a los tipos de activos de la petición.
+1. **Desde una intervención**: al definir las intervenciones de los planes de mantenimiento o de los trabajos planificados, puedes incluir las tareas a realizar.
+2. **Desde una petición**: la asignación puede automatizarse al crear la petición. También puedes ir al módulo de tareas de la petición y seleccionar manualmente tareas del catálogo vinculadas a los tipos de activo de la petición.
 
-Para ambos casos podemos establecer el parámetro "Mostrar tareas de Tipos de Activo Padres" a Verdadero para visualizar, además de las tareas vinculadas al tipo de activo indicado en la intervención o en la petición, las vinculadas con todos los tipos de activo padre de este tipo de activo. Para el caso concreto de la Petición, los tipos de activo serán los que se deriven de los activos vinculados a la petición.
+En ambos casos puedes poner el parámetro "Mostrar tareas de Tipos de Activo Padres" a Verdadero. Así se muestran, además de las tareas del tipo de activo de la intervención o de la petición, las de todos sus tipos de activo padre. En una petición, los tipos de activo son los derivados de los activos vinculados a ella.
 
 ### ¿Dónde se realizan las tareas?
 
-1. **Desde la app de técnicos**: si la orden de trabajo tiene tareas asociadas, aparecerán en la app para gestionarlas. No se podrá finalizar una orden de trabajo sin haber dado por gestionadas todas las tareas asociadas a la orden.
-2. **Desde una petición**: aunque lo habitual será gestionar las tareas desde la app de técnicos, también podremos gestionar las tareas en las distintas Acciones de las peticiones.
+1. **Desde la app de técnicos**: las tareas asociadas a la orden de trabajo aparecen en la app para gestionarlas. No se puede finalizar una orden sin haber dado por gestionadas todas sus tareas.
+2. **Desde una petición**: lo habitual es usar la app de técnicos, pero también puedes gestionar las tareas en las distintas Acciones de las peticiones.
 
 ### ¿Cómo se prioriza la asignación automática de recursos en una petición?
 
 !!! note "Nota"
-    Esta funcionalidad solo se aplica cuando se asignan las tareas a través de los procesos de generación de peticiones a partir de trabajos planificados. Si se asigna una tarea manualmente desde la petición, no se aplica y se entiende que también se planificará de forma manual.
+    Esta funcionalidad solo se aplica cuando las tareas se asignan mediante los procesos de generación de peticiones a partir de trabajos planificados. Si asignas una tarea manualmente desde la petición, no se aplica y la planificación también será manual.
 
-Tenemos 3 niveles de prioridad excluyentes para asignar recursos automáticamente cuando creamos una petición. Cuando el más prioritario devuelve un recurso, las siguientes prioridades ya no se ejecutan.
+Hay 3 niveles de prioridad excluyentes. Cuando el más prioritario devuelve un recurso, los siguientes no se ejecutan.
 
-**Prioridades por orden de aplicación**
+**Prioridades de asignación de recursos, por orden de aplicación**
 
-1. Si hemos definido una función en la fijación de horarios de la asignación de plan de mantenimiento de un activo.
-2. Si hemos definido funciones en las tareas (y marcado en la asignación Establecer Tarea a True) y estas tareas se han asignado a la petición. El tiempo planificado va en función del sumatorio de minutos del campo *Tiempo Estimado* de las tareas.
-3. Si hemos definido en los tipos de activo el campo función de asignación. En ese caso se asignarán los recursos según los tipos de activos de los activos vinculados a la petición.
+1. Se ha definido una función en la fijación de horarios de la asignación de plan de mantenimiento de un activo.
+2. Se han definido funciones en las tareas (con Establecer Tarea a True en la asignación) y esas tareas se han asignado a la petición. El tiempo planificado es la suma de minutos del campo *Tiempo Estimado* de las tareas.
+3. Se ha definido el campo función de asignación en los tipos de activo. Los recursos se asignan según los tipos de activo de los activos vinculados a la petición.
 
-Cuando se asignan los recursos a la petición, la fijación de la hora planificada se basa en la siguiente prioridad:
+**Prioridades para fijar la hora planificada**
 
-1. Si existe una fijación de horario en la intervención de plan de mantenimiento vinculado al activo, se aplica este horario (independientemente de si se ha asignado también función o no; si no se ha asignado función, se respeta este horario en los recursos que se calculen en otras prioridades, ver párrafo anterior). Si no:
-2. Se aplica la parametrización establecida para estos casos:
+Al asignar los recursos a la petición, la hora planificada se fija así:
+
+1. Si existe una fijación de horario en la intervención de plan de mantenimiento vinculado al activo, se aplica ese horario. Se aplica tanto si se ha asignado función como si no; sin función, el horario se respeta en los recursos calculados por las otras prioridades.
+2. Si no existe, se aplica la parametrización por defecto:
     - **Planificación de Recursos Horarios por defecto**: indica la hora de inicio.
-    - **Minutos promedio de intervención por defecto**: indica los minutos a aplicar desde la hora de inicio para obtener la hora de fin.
+    - **Minutos promedio de intervención por defecto**: indica los minutos a sumar a la hora de inicio para obtener la hora de fin.

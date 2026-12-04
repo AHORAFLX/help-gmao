@@ -1,30 +1,35 @@
 # Integration setup
 
-## Requirements
+This page explains how to connect Bruno to AHORA ERP and choose which data to synchronize. It is the first step before you use the integration.
 
 !!! warning "Required version"
     To use this feature you must be on version 1.5.0.4 or later. You can check the current version from the version control module.
 
 ![](../../docs_assets/images/RUTDM0FvhGpii-9cMluPaVy14xkgmNXVgg.png)
 
-## Connection to the ERP
+## Connect to the ERP
 
-The first step is to add the ERP connection to the `webconfig`. To do this, edit the file and add the connection string:
+Add the ERP connection to the `webconfig`:
+
+1. Edit the `webconfig` file.
+2. Add the ERP connection string.
 
 ![](../../docs_assets/images/771GU_XLSAEMkfk5e07VnN0M4w64A2OhWQ.png)
 
-## Starting the setup
+## Start the setup
 
-To configure the AHORA ERP integration, go to the Bruno configuration page, in the `Integraciones` section:
+1. Open the Bruno configuration page and go to the `Integraciones` section.
 
-![](../../docs_assets/images/WaqEe3gtDihwYtrTEfxz8RlEt4JhhvqeHw.png)
+    ![](../../docs_assets/images/WaqEe3gtDihwYtrTEfxz8RlEt4JhhvqeHw.png)
 
-There are two options to start configuring the integration:
+2. Choose one of the two start options:
 
-1. Makes the changes required in the application so that the new features can be configured and viewed.
-2. Runs option 1 and also attempts an initial data load. Use this option every time you want to load or refresh data from the ERP.
+    | Option | What it does |
+    |---|---|
+    | 1 | Makes the changes required in the application so that the new features can be configured and viewed. |
+    | 2 | Runs option 1 and also attempts an initial data load. Use this option every time you want to load or refresh data from the ERP. |
 
-The first time you run option 2, if the integration data is not configured, the parameters screen opens so you can start filling in the required data:
+The first time you run option 2 without integration data configured, the parameters screen opens so you can fill it in:
 
 ![](../../docs_assets/images/v1xZFu36iPrH4Qs9h0kVw08EmSrM8taqOw.png)
 
@@ -32,7 +37,7 @@ The first time you run option 2, if the integration data is not configured, the 
 
 ## Integration parameters
 
-In the integration setup section you can complete the following fields, depending on how you want to configure the integration:
+Complete the fields you need, depending on how you want to configure the integration.
 
 | Field | Description |
 |---|---|
@@ -48,16 +53,17 @@ In the integration setup section you can complete the following fields, dependin
 | **Synchronize machines (Yes/No)** | Enables or disables asset synchronization. |
 | **Generate ERP work report when a request is validated (Yes/No)** | If enabled, validating a request generates a work report in the ERP containing the material consumption and work time data. |
 
-## Linked server
+## Set up the linked server
 
-If the ERP database is on a different instance from the Bruno databases, you must create a linked server in our instance that points to the server or instance where the ERP database resides.
+Do this only if the ERP database is on a different instance from the Bruno databases. In that case, create a linked server in your instance that points to the server or instance where the ERP database resides.
 
 ![](../../docs_assets/images/cwi9HElIkBUpNo3b0hmK1KMdSNj0SuHt6A.png)
 
-Go to `Configuración > Integraciones` and enter the linked server name in the corresponding section:
+1. Go to `Configuración > Integraciones`.
+2. Enter the linked server name in the corresponding section.
 
-![](../../docs_assets/images/nB9Bn9_11jZ1LBedeBLPysG9s1E2yPmlZA.png)
+    ![](../../docs_assets/images/nB9Bn9_11jZ1LBedeBLPysG9s1E2yPmlZA.png)
 
-The linked server must be defined both from the Main Data instance and from the ERP instance.
+3. Check that the linked server is defined both from the Main Data instance and from the ERP instance.
 
-![](../../docs_assets/images/nYCcICjVKoTtlrfjmpFKhG-rymKkV0xeMA.png)
+    ![](../../docs_assets/images/nYCcICjVKoTtlrfjmpFKhG-rymKkV0xeMA.png)
