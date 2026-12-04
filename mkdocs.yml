@@ -24,6 +24,21 @@ theme:
     - search.suggest
     - content.code.copy
 use_directory_urls: true
+nav:
+  - index.md
+  - Flujos de trabajo:
+    - flujos-de-trabajo/planes-de-mantenimiento.md
+    - flujos-de-trabajo/intervenciones-y-tareas.md
+    - flujos-de-trabajo/revisiones-preventivas.md
+    - flujos-de-trabajo/eventos.md
+    - flujos-de-trabajo/situacion-de-activos.md
+    - flujos-de-trabajo/tipos-de-cierre.md
+  - Integración con AHORA ERP:
+    - integracion-erp/configuracion-integracion.md
+    - integracion-erp/funcionamiento-integracion.md
+  - Módulo PRL (documentación de prevención riesgos laborales):
+    - modulo-prl/catalogo-documentos.md
+    - modulo-prl/configuracion-inicial.md
 extra:
   version:
     provider: mike
@@ -106,6 +121,10 @@ plugins:
           name: Español
         - locale: en
           name: English
+          nav_translations:
+            Flujos de trabajo: Workflows
+            Integración con AHORA ERP: AHORA ERP integration
+            Módulo PRL (documentación de prevención riesgos laborales): PRL module (occupational risk prevention documentation)
   - glightbox:
       touchNavigation: true
       loop: false
