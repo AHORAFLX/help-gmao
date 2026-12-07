@@ -1,0 +1,1303 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../configuracion-integracion/">
+      
+      
+        <link rel="next" href="../../modulo-prl/catalogo-documentos/">
+      
+      
+      <link rel="icon" href="../../../docs_assets/images/ahora.webp">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>How the integration works - Bruno GMAO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/custom-colors.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/base.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/code-highlighting.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/css-class-components.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/404-error.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/components/fh-modal.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/components/fh-copy.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/components/fh-namepropagator.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fh-structural/components/fh-versions.css">
+    
+      <link rel="stylesheet" href="../../../docs_assets/fh-structural/fonts/flags/flags.css">
+    
+      <link rel="stylesheet" href="../../../docs_assets/fh-structural/fonts/flexygo/utils.css">
+    
+      <link rel="stylesheet" href="../../../docs_assets/fh-structural/fonts/flexygo/flexygo-icons.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-the-integration-works" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Bruno GMAO" class="md-header__button md-logo" aria-label="Bruno GMAO" data-md-component="logo">
+      
+  <img src="../../../docs_assets/images/BrunoGmao.webp" alt="logo">
+
+      Docs
+    </a>
+    <fh-versions></fh-versions>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+      </div>
+    </div>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options fh-search-shortcut" aria-label="Search">
+        CTRL + K
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"></path></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <span onclick="changeLanguage('es')" class="md-select__link">
+              Español
+            </span>
+          </li>
+        
+          <li class="md-select__item">
+            <span onclick="changeLanguage('en')" class="md-select__link">
+              English
+            </span>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="darkmode" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8m0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0M8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0M3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8m13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8m-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13m3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061M2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="fh-sidebar md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="fh-sidebarheader">
+                  <a href="../../" title="Bruno GMAO" class="md-header__button md-logo" aria-label="Bruno GMAO" data-md-component="logo">
+                    
+  <img src="../../../docs_assets/images/BrunoGmao.webp" alt="logo">
+
+                  </a>
+                  <fh-versions></fh-versions>
+                </div>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+    
+    <ul class="md-nav__list" data-md-scrollfix="">
+        
+            
+            
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Workflows
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Workflows
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flujos-de-trabajo/planes-de-mantenimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Maintenance plans
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flujos-de-trabajo/intervenciones-y-tareas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Interventions and Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flujos-de-trabajo/revisiones-preventivas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Preventive reviews
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flujos-de-trabajo/eventos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Events
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flujos-de-trabajo/situacion-de-activos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Asset status
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flujos-de-trabajo/tipos-de-cierre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Closing types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    AHORA ERP integration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            AHORA ERP integration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuracion-integracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Integration setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    How the integration works
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    How the integration works
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-to-know-before-you-begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      What to know before you begin
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What to know before you begin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-way-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      One-way synchronization
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration limitations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations-when-sending-requests-to-erp-work-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitations when sending Requests to ERP work reports
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Definitions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erp-objects-vs-bruno-gmao-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      ERP objects vs Bruno GMAO objects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assets-vs-machine-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assets vs machine items
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stock-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stock visibility
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshops" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshops
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#material-reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Material reservations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Material reservations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reserve-material-on-a-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reserve material on a Request
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-a-shipping-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generate a shipping note
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generate-erp-work-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generate ERP work report
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erp-vs-bruno-stock-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      ERP vs Bruno stock process
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ERP vs Bruno stock process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process-without-shipping-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Process without shipping notes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process-with-shipping-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Process with shipping notes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+            
+            
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    PRL module (occupational risk prevention documentation)
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            PRL module (occupational risk prevention documentation)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modulo-prl/catalogo-documentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Document catalog
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modulo-prl/configuracion-inicial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PRL initial setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+    </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            <div class="fh-maincontainer">
+              
+                <div class="md-content" data-md-component="content">
+                  <article class="md-content__inner md-typeset">
+                    
+                      
+
+
+
+<h1 id="how-the-integration-works">How the integration works<a class="headerlink" href="#how-the-integration-works" title="Permanent link">¶</a></h1>
+<p>This page describes how data is shared between AHORA ERP and Bruno GMAO. With the integration you can view the stock of the ERP warehouses and send Bruno Requests to the ERP as Work reports, so they continue to be managed there.</p>
+<div class="admonition warning">
+<p class="admonition-title">Prerequisite</p>
+<p>Before you start, you must have completed the integration setup described in the document <a href="../configuracion-integracion/">Configuración de la Integración con AHORA ERP</a>.</p>
+</div>
+<h2 id="what-to-know-before-you-begin">What to know before you begin<a class="headerlink" href="#what-to-know-before-you-begin" title="Permanent link">¶</a></h2>
+<h3 id="one-way-synchronization">One-way synchronization<a class="headerlink" href="#one-way-synchronization" title="Permanent link">¶</a></h3>
+<ul>
+<li>Data flows from AHORA ERP to Bruno GMAO, except for certain specific processes.</li>
+<li>Changes made in Bruno to linked objects are not passed back to the ERP.</li>
+<li>Data common to both applications is locked in Bruno.</li>
+</ul>
+<h3 id="configuration-limitations">Configuration limitations<a class="headerlink" href="#configuration-limitations" title="Permanent link">¶</a></h3>
+<ol>
+<li>The ERP family tree must contain machines and materials in different nodes, because during integration setup you specify which levels of the family tree are machines and which are materials.</li>
+<li>If ERP customer synchronization is enabled, customers must have plants, at least one of them as a work center.</li>
+<li>If ERP company synchronization is enabled, companies must have branches, at least one of them as a work center.</li>
+</ol>
+<h3 id="limitations-when-sending-requests-to-erp-work-reports">Limitations when sending Requests to ERP work reports<a class="headerlink" href="#limitations-when-sending-requests-to-erp-work-reports" title="Permanent link">¶</a></h3>
+<ol>
+<li>In Bruno you can work with the stock breakdowns that exist in the ERP, which are Lots and Serial numbers at material level. The other ERP breakdowns (Packaging, Properties, and Locations) are not taken into account.</li>
+<li>Bruno Requests cannot be multi-asset, because the ERP does not support this in its work reports.</li>
+<li>The work report configuration in the ERP must be set up to work with Customer and Plant.</li>
+<li>ERP machine items must be linked to a plant. If it is an internal machine, an internal customer and plant must exist.</li>
+</ol>
+<h3 id="definitions">Definitions<a class="headerlink" href="#definitions" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Synchronized Assets</strong>: Bruno only selects machine items configured as <fh-copy>Unico=1</fh-copy> and <fh-copy>Generico=0</fh-copy>.</li>
+</ul>
+<h2 id="erp-objects-vs-bruno-gmao-objects">ERP objects vs Bruno GMAO objects<a class="headerlink" href="#erp-objects-vs-bruno-gmao-objects" title="Permanent link">¶</a></h2>
+<p>The relationship between the objects of both applications is as follows:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/p_kXmmDeR1vYQLLiiy_mX9lzIEAmZ9g_pw.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/p_kXmmDeR1vYQLLiiy_mX9lzIEAmZ9g_pw.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/b4JXxbTsNC8_cXsOyhgtKZ8s9LlensedXQ.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/b4JXxbTsNC8_cXsOyhgtKZ8s9LlensedXQ.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/MBy23UpnBAt34FcXmvP6V4Ket7Ju5Jj0NA.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/MBy23UpnBAt34FcXmvP6V4Ket7Ju5Jj0NA.png"></a></p>
+<p>Before you start working, check that the data for these objects is correct in the ERP so that it transfers to Bruno properly.</p>
+<p>Shared data is locked in Bruno. To change it, edit it in the ERP: it is updated in Bruno at the next synchronization.</p>
+<p>In the asset edit view, fields in gray are locked; the rest are Bruno-only and can be modified:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/1fjGhtSylnxlMIuIRfHHOOlE7c-S8HBiXA.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/1fjGhtSylnxlMIuIRfHHOOlE7c-S8HBiXA.png"></a></p>
+<h2 id="assets-vs-machine-items">Assets vs machine items<a class="headerlink" href="#assets-vs-machine-items" title="Permanent link">¶</a></h2>
+<p>When synchronizing machines, the process reads the <fh-copy>Ajena</fh-copy> field of <fh-copy>Articulos_Maquina</fh-copy> in the ERP to determine whether the asset is internal or external.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Internal asset (Ajena=0)</label><label for="__tabbed_1_2">External asset (Ajena=1)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>The asset's company and center are set to the company and branch linked to the machine item. Both fields are identified from <fh-copy>IdDelegacion</fh-copy> of <fh-copy>Articulos_Maquina</fh-copy>.</p>
+</div>
+<div class="tabbed-block">
+<p>The asset's company and center are set to the customer and plant linked to the machine item. Both fields are identified from <fh-copy>IdCliente</fh-copy> of <fh-copy>Articulos_Maquina</fh-copy>.</p>
+</div>
+</div>
+</div>
+<p>In both cases, the <code>Generar parte a</code> field contains the plant linked to the machine item.</p>
+<div class="admonition warning">
+<p class="admonition-title">Required field in the ERP</p>
+<p>The <fh-copy>IdCliente</fh-copy> field of <fh-copy>Articulos_Maquina</fh-copy> must be filled in in the ERP if you want to generate work reports for the asset.</p>
+</div>
+<h2 id="stock-visibility">Stock visibility<a class="headerlink" href="#stock-visibility" title="Permanent link">¶</a></h2>
+<p>From Bruno you can view the stock of materials and spare parts in the ERP warehouses:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/qV-VJDQ3mlgtplt-MDRW7j1eenOP4Spoyw.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/qV-VJDQ3mlgtplt-MDRW7j1eenOP4Spoyw.png"></a></p>
+<p>The ERP stock, ordered stock, and reserved stock are shown. Bruno adds two columns of its own that do not exist in the ERP:</p>
+<ul>
+<li><strong>Stock reserved in Bruno WOs</strong>.</li>
+<li><strong>Available stock</strong>: the material's stock in the warehouse taking those reservations into account.</li>
+</ul>
+<p>Materials with Serial numbers or Lots are shown as labels at the end of the row.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/cWAfSDsClkMq_xJJnMLVmZpN4r2U8XwGRg.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/cWAfSDsClkMq_xJJnMLVmZpN4r2U8XwGRg.png"></a></p>
+<h2 id="workshops">Workshops<a class="headerlink" href="#workshops" title="Permanent link">¶</a></h2>
+<p>The Workshop object identifies each maintenance management unit. For example, you can distinguish between a workshop in Valencia and another in Madrid.</p>
+<p>Each workshop defines the default warehouses used when working with ERP work reports. Workshops are synchronized with the ERP.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/3fzOWueWosLshFAbpa1fvuQyy3AP3ivH_Q.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/3fzOWueWosLshFAbpa1fvuQyy3AP3ivH_Q.png"></a></p>
+<p>On the Asset form, specify which workshop performs interventions on that Asset by default:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/pUN2TNAHrSqwF_qxUv4CQQd3hhtfPhD8Xw.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/pUN2TNAHrSqwF_qxUv4CQQd3hhtfPhD8Xw.png"></a></p>
+<p>In Requests, specify which Workshop manages the work order. This field is required if you are going to send the Request to an ERP Work report, because the ERP needs the workshop to know which warehouses are involved in the Work report's stock movements.</p>
+<h2 id="material-reservations">Material reservations<a class="headerlink" href="#material-reservations" title="Permanent link">¶</a></h2>
+<p>Stock movements and reservations take place in the ERP warehouses through the work report. That Work report is generated in the ERP when the Request is completed, so Bruno needs its own reservation system that works when the maintenance process starts.</p>
+<h3 id="reserve-material-on-a-request">Reserve material on a Request<a class="headerlink" href="#reserve-material-on-a-request" title="Permanent link">¶</a></h3>
+<p>Requests have a module where you specify the stock of materials reserved for each one.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/lK9etTVW2iLvhi9sFCCVlrid3qQHFyWXEQ.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/lK9etTVW2iLvhi9sFCCVlrid3qQHFyWXEQ.png"></a></p>
+<p>You can automate entering reservations in WOs through tasks:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/xRZBiWXOubbv8l5MD3hY8qJ91MB8YMztGA.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/xRZBiWXOubbv8l5MD3hY8qJ91MB8YMztGA.png"></a></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For details on how tasks work, see the document <a href="../../flujos-de-trabajo/intervenciones-y-tareas/">Intervenciones y Tareas</a>.</p>
+</div>
+<p>When you assign the task to the Request, if the <code>Reserva de materiales y repuestos al aprobar la solicitud</code> parameter is enabled, the materials in the Task move to the Request's Material Reservations when the Request changes from Generated to Approved status. For the warehouse in the reservation lines to be calculated correctly, the Request must have its Workshop filled in: the warehouse is taken from the workshop's operating warehouse.</p>
+<details class="note">
+<summary>What happens to reservations when the work report is generated</summary>
+<p>WO material reservations are temporary: they take effect during the life of the WO.</p>
+<p>Once the WO is validated and the Work report is generated in the ERP, the reservations are deleted. Material consumption is based on the actual consumption recorded in the Request's actions.</p>
+<p>In other words, reservations are not transferred to the ERP report; what is transferred is the material charged in the Request's actions.</p>
+</details>
+<h3 id="generate-a-shipping-note">Generate a shipping note<a class="headerlink" href="#generate-a-shipping-note" title="Permanent link">¶</a></h3>
+<p>A Request's material reservations can be converted into an ERP Shipping Note. This lets you move material from the materials warehouse to the workshop warehouse before the WO is executed (depending on the customer's logistics process).</p>
+<ol>
+<li>
+<p>Add material reservation lines to the WO. The <code>Generar albarán de envío</code> option is enabled in the WO menu.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/IIYFMzgvvW_MoiscCfHjBkqNxBWjrMhDuQ.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/IIYFMzgvvW_MoiscCfHjBkqNxBWjrMhDuQ.png"></a></p>
+</li>
+<li>
+<p>Run <code>Generar albarán de envío</code>. A Shipping Note in Generated status is created in the ERP and shown assigned to the WO.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/s7Xr3VEyn1FWCzP_gAhO4q5oXFGE6EWfMQ.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/s7Xr3VEyn1FWCzP_gAhO4q5oXFGE6EWfMQ.png"></a></p>
+</li>
+<li>
+<p>Update the shipping note from the ERP when the transfer to the workshop warehouse takes place, which usually happens when technicians pick up the material. At this step, any breakdowns of the material by lots or Serial numbers are recorded in the shipping note.</p>
+</li>
+</ol>
+<h2 id="generate-erp-work-report">Generate ERP work report<a class="headerlink" href="#generate-erp-work-report" title="Permanent link">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Requirements for generating work reports</p>
+<ul>
+<li>Work report generation only supports single-asset WOs. It is not possible with a multi-asset WO.</li>
+<li>Machine items must have stock (<fh-copy>stock=1</fh-copy>) in the ERP in order to generate work reports for them.</li>
+</ul>
+</div>
+<p>When you validate the Request, a button appears to generate the work report in the ERP.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/AD6o5mFqm7ILZnm_DTcBRazZes-8fDHu3w.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/AD6o5mFqm7ILZnm_DTcBRazZes-8fDHu3w.png"></a></p>
+<p>Once the work report has been generated, the button lets you regenerate it or delete the WO from Bruno.</p>
+<details class="example">
+<summary>What is transferred when the work report is generated</summary>
+<ul>
+<li>The work report is generated for the plant shown in the <code>Generar parte a</code> field.</li>
+<li>The ERP workshop linked to the Bruno workshop that manages the WO is specified.</li>
+<li>The ERP machine item linked to the Asset of the Bruno Request is specified.</li>
+<li>The material lines recorded in the actions are transferred to the material lines of the ERP work report, and the WO's material reservations are deleted. These consumptions are generated against the warehouse specified by the Workshop assigned to the WO.</li>
+<li>The labor lines of employee-type resources in the actions are transferred to the labor lines of the ERP work report.</li>
+<li>The labor lines of subcontractor-type resources in the actions are transferred to the external work lines of the ERP work report, as long as the subcontractor-type resource has a supplier assigned that is synchronized with the ERP suppliers.</li>
+<li>The expenses assigned to the request are transferred, as long as they have an assigned supplier that is linked to the ERP, the expense-request relationship is flagged to be transferred to the ERP, and the transfer % is greater than 0.</li>
+</ul>
+</details>
+<p>Once the Work report has been generated, the process continues in the ERP. Close the work reports from the ERP to complete the warehouse stock consumption process.</p>
+<p>To close the work report automatically when it is generated from Bruno GMAO, enable the <code>Cerrar parte al generarlo</code> parameter.</p>
+<h2 id="erp-vs-bruno-stock-process">ERP vs Bruno stock process<a class="headerlink" href="#erp-vs-bruno-stock-process" title="Permanent link">¶</a></h2>
+<p>The diagrams show the basic stock processes related to maintenance management; they do not include all ERP processes that act on stock. ERP processes are shown in blue and Bruno GMAO processes in purple.</p>
+<h3 id="process-without-shipping-notes">Process without shipping notes<a class="headerlink" href="#process-without-shipping-notes" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/WUGlAAvAPoawJw4Hqe8uM6V54Zxy2OSZkA.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/WUGlAAvAPoawJw4Hqe8uM6V54Zxy2OSZkA.png"></a></p>
+<h3 id="process-with-shipping-notes">Process with shipping notes<a class="headerlink" href="#process-with-shipping-notes" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../docs_assets/images/cVeNI1RNL2GeMKSCpzDHU0iU-qClPCZtrA.png" data-desc-position="bottom"><img alt="" src="../../docs_assets/images/cVeNI1RNL2GeMKSCpzDHU0iU-qClPCZtrA.png"></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                    
+                  </article>
+                </div>
+              
+              
+                
+                <div class="fh-rightsidebar md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                  <div class="md-sidebar__scrollwrap">
+                    <div class="md-sidebar__inner">
+                      
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-to-know-before-you-begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      What to know before you begin
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What to know before you begin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-way-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      One-way synchronization
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration limitations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations-when-sending-requests-to-erp-work-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitations when sending Requests to ERP work reports
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Definitions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erp-objects-vs-bruno-gmao-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      ERP objects vs Bruno GMAO objects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assets-vs-machine-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assets vs machine items
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stock-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stock visibility
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshops" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshops
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#material-reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Material reservations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Material reservations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reserve-material-on-a-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reserve material on a Request
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-a-shipping-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generate a shipping note
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generate-erp-work-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generate ERP work report
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erp-vs-bruno-stock-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      ERP vs Bruno stock process
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ERP vs Bruno stock process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process-without-shipping-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Process without shipping notes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process-with-shipping-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Process with shipping notes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.path", "navigation.sections", "navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/utils.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/components/fh-modal.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/components/fh-copy.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/components/fh-popover.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/components/fh-namepropagator.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/components/flx-navbutton.js"></script>
+      
+        <script src="../../../javascripts/fh-structural/components/fh-versions.js"></script>
+      
+        <script src="../../../javascripts/cultures/default_language.js"></script>
+      
+        <script src="../../../javascripts/cultures/es.js"></script>
+      
+        <script src="../../../javascripts/cultures/en.js"></script>
+      
+    
+    <dialog id="navigation-dialog" closedby="any">
+      <p class="input-group">
+        <label>Your flexys URL:</label>
+        <input type="text" id="navigation-dialog-flexy-url" value="https://">
+      </p>
+      <div class="button-container">
+        <button class="button" onclick="_nav(document.getElementById('navigation-dialog-flexy-url').value)">Confirm</button>
+      </div>
+    </dialog>
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "zoom"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
